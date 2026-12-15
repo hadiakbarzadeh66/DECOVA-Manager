@@ -1,5 +1,20 @@
-const CACHE='decova-v1-15-1';
-const FILES=['./index.html','./studio.js','./planner.js','./studio.css','./studio-115r.js','./planner-115r.js','./studio-115r.css','./photo-115.js','./cut-export.js','./photo-check.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+const CACHE='decova-v1-16-1';
+const FILES=['./index.html','./studio.js','./planner.js','./studio.css','./studio-115r.js','./planner-115r.js','./studio-115r.css','./photo-115.js','./photo-116.js','./planner-116.js','./studio-116.js','./studio-116.css','./cut-export.js','./photo-check.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
+// Cache the complete release before activating. Do not mix HTML from a future release with old modules.
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^decova-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url),scope=new URL(self.registration.scope);if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;let asset=FILES.find(f=>new URL(f,scope).pathname===u.pathname);if(e.request.mode==='navigate'||asset==='./firebase-config.js'||asset==='./index.html'||asset==='./manifest.webmanifest'){let key=asset||'./index.html';e.respondWith((async()=>{let c=await caches.open(CACHE);try{let r=await fetch(e.request,{cache:'no-cache'});if(r.ok)await c.put(key,r.clone());return r;}catch(e){return await c.match(key)||Response.error();}})());return;}if(asset)e.respondWith(caches.open(CACHE).then(async c=>await c.match(asset)||fetch(e.request)));});
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url),scope=new URL(self.registration.scope);
+ if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ const asset=u.pathname===scope.pathname?'./index.html':FILES.find(f=>new URL(f,scope).pathname===u.pathname);
+ if(!asset)return;
+ const key=new URL(asset,scope);
+ // Config can be edited independently; use cached copy immediately, refresh for the next launch.
+ if(asset==='./firebase-config.js'){
+  const cache=caches.open(CACHE);
+  const refresh=cache.then(async c=>{const r=await fetch(key,{cache:'no-cache'});if(r.ok)await c.put(key,r.clone());return r;});
+  e.waitUntil(refresh.then(()=>{},()=>{}));
+  e.respondWith(cache.then(async c=>await c.match(key)||refresh));return;
+ }
+ e.respondWith((async()=>{const c=await caches.open(CACHE);const cached=await c.match(key);if(cached)return cached;const r=await fetch(key);if(r.ok)await c.put(key,r.clone());return r;})());
+});

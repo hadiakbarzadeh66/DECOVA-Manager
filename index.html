@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#171717"><meta name="description" content="مدیریت پروژه‌های کارگاه دکووا">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192-v190.png">
@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand-wrap"><img class="brand-logo" src="./icon-192.png" alt="لوگوی دکووا"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div></div></div><div class="header-controls"><span class="badge">نسخه ۱.۱۵.۱</span><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button">☰ منو</button></div></div></header>
+<header><div class="top"><div class="brand-wrap"><img class="brand-logo" src="./icon-192.png" alt="لوگوی دکووا"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div></div></div><div class="header-controls"><span class="badge">نسخه ۱.۱۶.۱</span><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button">☰ منو</button></div></div></header>
 <section class="panel" style="max-width:850px;margin:12px auto" id="cloudPanel"><div class="brand-wrap"><img class="small-logo" src="./icon-192.png" alt="دکووا"><h2 class="title">حساب و پشتیبان ابری</h2></div><p id="cloudStatus" class="notice" role="status">حالت محلی — بررسی اتصال ابری</p><p id="cloudAccount" class="muted"></p><div class="actions"><button id="cloudLogin">ورود با حساب گوگل</button><button id="cloudLogout" class="secondary hidden">خروج از حساب</button><button id="cloudSync" class="secondary hidden">بررسی همگام‌سازی</button><button id="cloudUseRemote" class="secondary hidden">دریافت نسخه ابری</button><button id="cloudUseLocal" class="gold hidden">ارسال نسخه محلی</button><button id="cloudHistory" class="secondary hidden">تاریخچه پشتیبان ابری</button><button id="offlineOpen" class="secondary hidden">باز کردن اطلاعات محلی در حالت آفلاین</button></div><p class="muted">فقط پس از پیام تأیید ذخیره ابری، اطلاعات روی دستگاه دیگر قابل بازیابی هستند. در تعارض، ادغام خودکار انجام نمی‌شود.</p></section><main id="appMain">
 <section class="panel" id="backupReminderPanel"><div id="backupReminderTop" class="notice" role="status">بررسی وضعیت پشتیبان…</div><div class="actions"><button class="secondary" id="backupQuick">پشتیبان‌گیری در Drive</button></div></section><section class="stats">
 <div class="stat"><small>تعداد پروژه‌ها</small><strong id="sCount">۰</strong></div>
@@ -425,7 +425,7 @@ const oldAskAmount=askAmount;askAmount=function(max){let raw=prompt('مبلغ پ
 const observer190=new MutationObserver(records=>{for(let r of records)for(let node of r.addedNodes)if(node.nodeType===1)enhanceInputs(node.parentElement||node);});observer190.observe(document.body,{childList:true,subtree:true});
 
 let studioProject=null,studioMode=null,studioInstance=null,studioLoading=null;
-async function openStudio(){try{if(!studioLoading)studioLoading=import('./studio-115r.js').catch(e=>{studioLoading=null;throw e;});const mod=await studioLoading;if($('studioView').classList.contains('hidden'))return;if(!studioInstance)studioInstance=await mod.mount($('studioHost'),{projects:()=>data.map(p=>({id:p.id,name:p.customer+' — '+p.description,archived:!!p.archived})),back:id=>detail(id),seal:sealBackup,unseal:openPortableBackup,download,financialBlocked:()=>blocked});if(!$('studioView').classList.contains('hidden'))await studioInstance.open(studioProject,studioMode);studioProject=null;studioMode=null;}catch(e){$('studioHost').textContent='ابزارهای تولید باز نشدند: '+e.message;studioInstance=null;}}
+async function openStudio(){try{if(!studioLoading)studioLoading=import('./studio-116.js').catch(e=>{studioLoading=null;throw e;});const mod=await studioLoading;if($('studioView').classList.contains('hidden'))return;if(!studioInstance)studioInstance=await mod.mount($('studioHost'),{projects:()=>data.map(p=>({id:p.id,name:p.customer+' — '+p.description,archived:!!p.archived})),back:id=>detail(id),seal:sealBackup,unseal:openPortableBackup,download,financialBlocked:()=>blocked});if(!$('studioView').classList.contains('hidden'))await studioInstance.open(studioProject,studioMode);studioProject=null;studioMode=null;}catch(e){$('studioHost').textContent='ابزارهای تولید باز نشدند: '+e.message;studioInstance=null;}}
 $('studioBackupLink').onclick=()=>{studioMode='backup';show('studio');};
 setupV18();enhanceInputs();read();refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate'].forEach(id=>{if($(id))$(id).value=today()});render();
 if(cloudMeta)lockLocal(true);cloudButtons();cloudInit();show('list');
