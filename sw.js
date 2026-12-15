@@ -1,4 +1,4 @@
-const CACHE='decova-v1-13';
+const CACHE='decova-v1-14';
 const FILES=['./index.html','./studio.js','./planner.js','./studio.css','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^decova-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

@@ -27,3 +27,9 @@ body:has(#stDrawUI.pl-full){overflow:hidden;overscroll-behavior:none}
 #studioHost #stCameraInput[hidden],#studioHost #stGalleryInput[hidden]{display:none!important}#studioHost .pl-workspace .pl-head #plPhoto{font-size:17px;padding:4px 8px}#studioHost .pl-workspace .pl-head b{min-width:0;overflow:hidden;text-overflow:ellipsis}#studioHost #plTextReady{background:#b89b53;color:#171717}
 
 @media print{#stPrintOnly .st-cut-print{width:100%;border-collapse:collapse;font-size:10px;table-layout:auto}#stPrintOnly .st-cut-print td,#stPrintOnly .st-cut-print th{border:1px solid #777;padding:4px;overflow-wrap:anywhere}#stPrintOnly .st-cut-print thead{display:table-header-group}#stPrintOnly .st-cut-print tr{break-inside:avoid}}
+
+/* Native photo pickers: actual file input receives the user's touch. */
+#studioHost .st-photo-pick{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;margin:0;border:1px solid #9b8048;border-radius:8px;background:#28241d;color:#e2c47f;font-size:13px;font-weight:600;overflow:hidden;cursor:pointer;text-align:center;flex:1;touch-action:manipulation}
+#studioHost .st-photo-pick input[type=file]{position:absolute;inset:0;display:block!important;opacity:0;width:100%;height:100%;padding:0;margin:0;cursor:pointer;z-index:1}
+#studioHost .pl-toolbar{grid-template-columns:repeat(8,minmax(0,1fr))}#studioHost .pl-toolbar button{min-height:40px;height:40px;font-size:21px}#studioHost .pl-toolbar #plDelete{color:#ffb1a3}#studioHost .pl-toolbar #plCurrent{font-size:11px}#studioHost .pl-sheet textarea{width:100%;font-size:16px;box-sizing:border-box;resize:vertical;min-height:54px}#studioHost .pl-sheet label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(min-width:801px){#studioHost .pl-toolbar{grid-template-columns:repeat(15,minmax(0,1fr))}}
