@@ -1,0 +1,10 @@
+DECOVA Manager 1.16.15 — LOCAL DEV
+
+- Added a dedicated “بررسی و دریافت به‌روزرسانی” action in the navigation menu and a shortcut on the home dashboard.
+- The app checks release.json from the hosted site without caching it, compares the published app version, and asks for confirmation before installing.
+- The update flow calls Service Worker registration.update(), verifies the activated worker version through a message handshake, and reloads only after successful activation and user confirmation.
+- Local application data and the localStorage key decova_state_v16 are not cleared or changed by the update flow.
+- Corrected the in-app version badge; the prior 1.16.14 ZIP still displayed 1.16.13 in index.html.
+- Bumped the Service Worker cache namespace to decova-v1-16-15.
+
+Validation required before production: JavaScript syntax checks, release metadata/SW handshake checks, GitHub Pages deployment test, and Android Chrome/PWA end-to-end update test.
