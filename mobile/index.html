@@ -228,7 +228,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 <script src="./firebase-config.js"></script>
 <script>
 (()=>{
-const APP_VERSION='1.16.18';
+const APP_VERSION='1.16.19';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 const $=id=>document.getElementById(id);
 const digits=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0);
@@ -657,7 +657,55 @@ function compareVersions(a,b){const aa=versionParts(a),bb=versionParts(b);for(le
 function readWorkerVersion(worker,timeout=1200){return new Promise(resolve=>{if(!worker||typeof MessageChannel==='undefined'){resolve(null);return;}const channel=new MessageChannel();let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);try{channel.port1.close();}catch{}resolve(v||null);};const timer=setTimeout(()=>finish(null),timeout);channel.port1.onmessage=e=>finish(e.data?.version||null);try{worker.postMessage({type:'DECOVA_GET_VERSION'},[channel.port2]);}catch{finish(null);}});}
 async function waitForWorkerVersion(reg,expected,timeout=25000){const until=Date.now()+timeout;while(Date.now()<until){const worker=reg.active;if(worker&&worker.state==='activated'){const version=await readWorkerVersion(worker,900);if(version===expected)return true;}await new Promise(r=>setTimeout(r,350));}return false;}
 let updateCheckRunning=false;
-async function checkForAppUpdate(){if(updateCheckRunning)return;updateCheckRunning=true;const buttons=[$('appUpdateButton')].filter(Boolean),labels=buttons.map(b=>b.textContent);buttons.forEach(b=>{b.disabled=true;b.textContent='در حال بررسی…';});try{if(!location.protocol.startsWith('http'))throw Error('بررسی به‌روزرسانی فقط هنگام اجرای آنلاین برنامه امکان‌پذیر است.');const releaseUrl=new URL('./release.json',location.href);releaseUrl.searchParams.set('check',String(Date.now()));const response=await fetch(releaseUrl,{cache:'no-store',headers:{'Cache-Control':'no-cache'}});if(!response.ok)throw Error('اطلاعات نسخه از مخزن دریافت نشد. اتصال اینترنت و انتشار GitHub Pages را بررسی کنید.');const release=await response.json();const latest=String(release.version||'').trim();if(!/^\d+\.\d+\.\d+$/.test(latest))throw Error('اطلاعات نسخه منتشرشده معتبر نیست.');if(compareVersions(latest,APP_VERSION)<=0){alert('دکووا به‌روز است. نسخه نصب‌شده: '+APP_VERSION);return;}if(!confirm('نسخه جدید دکووا ('+latest+') منتشر شده است.\n\nبرای دریافت و نصب آن ادامه می‌دهید؟\n\nاطلاعات ثبت‌شده روی دستگاه پاک نمی‌شود؛ اما فرم‌هایی که هنوز ثبت نهایی نشده‌اند ممکن است با بارگذاری مجدد از دست بروند.'))return;if(!('serviceWorker'in navigator))throw Error('مرورگر این دستگاه از به‌روزرسانی آفلاین پشتیبانی نمی‌کند.');let reg=await navigator.serviceWorker.getRegistration();if(!reg)reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});await reg.update();const installed=await waitForWorkerVersion(reg,latest);if(!installed)throw Error('نسخه جدید از سرور شناسایی شد، اما نصب کامل آن تأیید نشد. برای جلوگیری از بارگذاری ناقص، صفحه را تازه‌سازی نکردم. اتصال اینترنت و فایل‌های مخزن را بررسی کنید.');if(confirm('نسخه '+latest+' با موفقیت دریافت و فعال شد.\n\nبرای اجرای نسخه جدید، دکووا اکنون دوباره بارگذاری می‌شود.'))location.reload();}catch(e){alert('بررسی یا نصب به‌روزرسانی انجام نشد: '+(e?.message||e));}finally{updateCheckRunning=false;buttons.forEach((b,i)=>{b.disabled=false;b.textContent=labels[i];});}}
+async function checkForAppUpdate(){
+ if(updateCheckRunning)return;
+ updateCheckRunning=true;
+ const buttons=[$('appUpdateButton')].filter(Boolean),labels=buttons.map(b=>b.textContent);
+ buttons.forEach(b=>{b.disabled=true;b.textContent='در حال بررسی…';});
+ try{
+  if(!location.protocol.startsWith('http'))throw Error('بررسی به‌روزرسانی فقط هنگام اجرای آنلاین برنامه امکان‌پذیر است.');
+  if(!('serviceWorker'in navigator))throw Error('مرورگر این دستگاه از به‌روزرسانی برنامه پشتیبانی نمی‌کند.');
+  // Read release metadata from GitHub Raw (a different origin) so an old app
+  // Service Worker cannot replace the response with its cached release.json.
+  const releaseUrl=new URL('https://raw.githubusercontent.com/hadiakbarzadeh66/DECOVA-Manager/main/release.json');
+  releaseUrl.searchParams.set('check',String(Date.now()));
+  const response=await fetch(releaseUrl.href,{cache:'no-store',mode:'cors',credentials:'omit'});
+  if(!response.ok)throw Error('اطلاعات نسخه از GitHub دریافت نشد (HTTP '+response.status+'). اتصال اینترنت و عمومی بودن مخزن را بررسی کنید.');
+  const release=await response.json();
+  const latest=String(release.version||'').trim();
+  if(!/^\d+\.\d+\.\d+$/.test(latest))throw Error('اطلاعات نسخه منتشرشده معتبر نیست.');
+  const scopeUrl=new URL('./',location.href),swUrl=new URL('sw.js',scopeUrl);
+  const reg=await navigator.serviceWorker.register(swUrl.href,{scope:scopeUrl.pathname,updateViaCache:'none'});
+  await reg.update();
+  if(compareVersions(latest,APP_VERSION)<=0){
+   const workerOk=await waitForWorkerVersion(reg,APP_VERSION,18000);
+   const activeVersion=reg.active?await readWorkerVersion(reg.active,1000):null;
+   if(!workerOk)throw Error('فایل‌های برنامه '+APP_VERSION+' هستند، اما سرویس آفلاین هنوز به همین نسخه نرسیده است. یک بار صفحه را آنلاین باز و دوباره بررسی کنید.');
+   alert('دکووا به‌روز است. نسخه برنامه و سرویس آفلاین: '+APP_VERSION);
+   return;
+  }
+  if(!confirm('نسخه جدید دکووا ('+latest+') منتشر شده است.\n\nبرای دریافت و نصب آن ادامه می‌دهید؟\n\nاطلاعات ثبت‌شده روی دستگاه پاک نمی‌شود؛ اما فرم‌هایی که هنوز ثبت نهایی نشده‌اند ممکن است با بارگذاری مجدد از دست بروند.'))return;
+  const until=Date.now()+60000;
+  let installed=false,lastState='';
+  while(Date.now()<until){
+   const candidate=reg.waiting||reg.installing;
+   if(candidate){
+    lastState=candidate.state||lastState;
+    if(candidate.state==='installed')candidate.postMessage({type:'DECOVA_SKIP_WAITING'});
+    if(candidate.state==='redundant')throw Error('مرورگر نصب Service Worker جدید را رد کرد. فایل‌های مخزن و انتشار GitHub Pages را بررسی کنید.');
+   }
+   if(reg.active&&reg.active.state==='activated'){
+    const activeVersion=await readWorkerVersion(reg.active,1200);
+    if(activeVersion===latest){installed=true;break;}
+   }
+   await new Promise(resolve=>setTimeout(resolve,400));
+  }
+  if(!installed)throw Error('نسخه '+latest+' منتشر شده، اما سرویس آفلاین با همین نسخه فعال نشد (آخرین وضعیت: '+(lastState||'نامشخص')+'). صفحه را تازه‌سازی نکردم تا برنامه ناقص باز نشود.');
+  alert('نسخه '+latest+' دریافت و فعال شد. اکنون برنامه برای اجرای نسخه جدید بارگذاری می‌شود.');
+  location.reload();
+ }catch(e){alert('به‌روزرسانی انجام نشد: '+(e?.message||e));}
+ finally{updateCheckRunning=false;buttons.forEach((b,i)=>{b.disabled=false;b.textContent=labels[i];});}
+}
 
 setupV18();enhanceInputs();updateHeaderDate();read();refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate','svcDelivery'].forEach(id=>{if($(id))$(id).value=today()});render();
 cloudMeta=null;show('home');

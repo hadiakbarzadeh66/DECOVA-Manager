@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a25"><title>بازیابی به‌روزرسانی DECOVA</title>
+<style>
+:root{color-scheme:dark;--card:#17332d;--gold:#c5a15b;--text:#f4efe4;--muted:#c7c0b1;--line:#35564d}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:linear-gradient(145deg,#0b1917,#17332d);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;min-height:100vh;display:grid;place-items:center}.card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0005}h1{font-size:20px;margin:0 0 8px;color:var(--gold)}p{color:var(--muted);font-size:14px}.status{border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;background:#102823;font-size:13px;white-space:pre-wrap}.status.ok{border-color:#397e5c}.status.err{border-color:#aa5555;color:#ffd9d9}button{width:100%;border:0;border-radius:12px;padding:13px;background:var(--gold);color:#17130a;font-size:15px;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}small{color:var(--muted);display:block;margin-top:12px;font-size:11px}
+</style></head>
+<body><main class="card"><h1>بازیابی به‌روزرسانی DECOVA</h1><p>این ابزار مستقل، شماره نسخه را مستقیماً از GitHub دریافت می‌کند و سرویس‌ورکر نسخه اصلی و موبایل را به‌روزرسانی می‌کند. اطلاعات ذخیره‌شده برنامه پاک نمی‌شود.</p><div id="status" class="status">آماده بررسی</div><button id="run">بررسی و تعمیر به‌روزرسانی</button><small>پس از پایان، برنامه نصب‌شده را کامل ببندید و دوباره باز کنید. داده‌های سایت یا حافظه مرورگر را پاک نکنید.</small></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),status=$('status'),button=$('run');
+const rawRelease='https://raw.githubusercontent.com/hadiakbarzadeh66/DECOVA-Manager/main/release.json';
+function log(msg,kind=''){status.textContent=msg;status.className='status '+kind;}
+function readVersion(worker,timeout=1400){return new Promise(resolve=>{if(!worker||typeof MessageChannel==='undefined'){resolve(null);return;}const channel=new MessageChannel();let finished=false;const done=value=>{if(finished)return;finished=true;clearTimeout(timer);try{channel.port1.close()}catch{}resolve(value||null)};const timer=setTimeout(()=>done(null),timeout);channel.port1.onmessage=e=>done(e.data?.version||null);try{worker.postMessage({type:'DECOVA_GET_VERSION'},[channel.port2])}catch{done(null)}})}
+async function waitActive(reg,expected,label){const end=Date.now()+60000;let last='نامشخص';while(Date.now()<end){const candidate=reg.waiting||reg.installing;if(candidate){last=candidate.state||last;if(candidate.state==='installed')candidate.postMessage({type:'DECOVA_SKIP_WAITING'});if(candidate.state==='redundant')throw Error(label+': نصب سرویس‌ورکر ناموفق شد.')}if(reg.active&&reg.active.state==='activated'){const v=await readVersion(reg.active,1000);if(v===expected)return v;}await new Promise(r=>setTimeout(r,450));}throw Error(label+': نسخه '+expected+' فعال نشد؛ وضعیت آخر '+last);}
+async function run(){button.disabled=true;try{if(location.protocol!=='https:'&&location.hostname!=='localhost')throw Error('این ابزار باید از آدرس HTTPS مخزن GitHub اجرا شود.');if(!('serviceWorker'in navigator))throw Error('این مرورگر از Service Worker پشتیبانی نمی‌کند.');const releaseUrl=new URL(rawRelease);releaseUrl.searchParams.set('repair',String(Date.now()));log('۱ از ۳: دریافت نسخه منتشرشده مستقیماً از GitHub…');const response=await fetch(releaseUrl.href,{cache:'no-store',mode:'cors',credentials:'omit'});if(!response.ok)throw Error('release.json دریافت نشد؛ HTTP '+response.status);const release=await response.json();const version=String(release.version||'').trim();if(!/^\d+\.\d+\.\d+$/.test(version))throw Error('شماره نسخه در release.json معتبر نیست.');
+const base=new URL('./',location.href);const targets=[{label:'نسخه اصلی',script:new URL('sw.js',base),scope:base.pathname},{label:'نسخه موبایل',script:new URL('mobile/sw.js',base),scope:new URL('mobile/',base).pathname}];
+for(let i=0;i<targets.length;i++){const t=targets[i];log((i===0?'۲':'۳')+' از ۳: به‌روزرسانی '+t.label+' به نسخه '+version+'…');const reg=await navigator.serviceWorker.register(t.script.href,{scope:t.scope,updateViaCache:'none'});await reg.update();await waitActive(reg,version,t.label);}
+log('موفقیت‌آمیز بود. نسخه '+version+' برای هر دو مسیر اصلی و موبایل فعال شد. اکنون DECOVA را کامل ببندید و دوباره از آیکون آن باز کنید.','ok');
+}catch(e){log('به‌روزرسانی کامل نشد:\n'+(e?.message||String(e)),'err')}finally{button.disabled=false}}
+button.addEventListener('click',run);
+})();
+</script></body></html>

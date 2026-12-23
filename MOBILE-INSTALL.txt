@@ -1,10 +1,12 @@
-DECOVA mobile installation (v1.16.18)
+DECOVA mobile installation (v1.16.19)
 
 After copying the contents of this release into the GitHub Pages repository, the dedicated mobile PWA entry is:
 https://hadiakbarzadeh66.github.io/DECOVA-Manager/mobile/
 
 Open the link in Chrome on Android, open the Chrome menu, and choose Install app (or Add to Home screen).
 
-The mobile app uses its own Service Worker scope and cache under /mobile/, so it does not rely on the older root PWA cache. It uses the same origin and the same localStorage key (decova_state_v16), so the current on-device DECOVA data remains shared. Do not clear site data or uninstall the old app until the new icon has been opened and verified.
+The mobile app uses its own Service Worker scope and cache under /mobile/, while keeping the same origin and localStorage key (decova_state_v16). Do not clear site data or uninstall the old app until the new icon has been opened and verified.
 
 For future app releases, update the main app files and the /mobile/ copy together, including mobile/index.html, mobile/sw.js, mobile/release.json, and mobile/manifest.webmanifest.
+
+The in-app updater reads release.json from GitHub Raw so an old same-origin Service Worker cache cannot hide the latest release.
