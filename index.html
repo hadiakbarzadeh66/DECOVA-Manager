@@ -99,7 +99,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 </style>
 </head>
 <body>
-<header><div class="top"><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><img class="brand-logo" src="./icon-192.png" alt="لوگوی دکووا"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><span class="badge" id="appVersionBadge">نسخه ۱.۱۶.۱۷</span><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div></header>
+<header><div class="top"><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><img class="brand-logo" src="./icon-192.png" alt="لوگوی دکووا"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><span class="badge" id="appVersionBadge">نسخه ۱.۱۶.۲۱</span><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div></header>
 <section class="panel" style="max-width:850px;margin:12px auto" id="cloudPanel"><div class="brand-wrap"><img class="small-logo" src="./icon-192.png" alt="دکووا"><h2 class="title">حساب و پشتیبان ابری</h2></div><p id="cloudStatus" class="notice" role="status">حالت محلی — بررسی اتصال ابری</p><p id="cloudAccount" class="muted"></p><div class="actions"><button id="cloudLogin">ورود با حساب گوگل</button><button id="cloudLogout" class="secondary hidden">خروج از حساب</button><button id="cloudSync" class="secondary hidden">بررسی همگام‌سازی</button><button id="cloudUseRemote" class="secondary hidden">دریافت نسخه ابری</button><button id="cloudUseLocal" class="gold hidden">ارسال نسخه محلی</button><button id="cloudHistory" class="secondary hidden">تاریخچه پشتیبان ابری</button><button id="offlineOpen" class="secondary hidden">باز کردن اطلاعات محلی در حالت آفلاین</button></div><p class="muted">فقط پس از پیام تأیید ذخیره ابری، اطلاعات روی دستگاه دیگر قابل بازیابی هستند. در تعارض، ادغام خودکار انجام نمی‌شود.</p></section><main id="appMain">
 <section class="panel" id="backupReminderPanel"><div id="backupReminderTop" class="notice" role="status">بررسی وضعیت پشتیبان…</div><div class="actions"><button class="secondary" id="backupQuick">پشتیبان‌گیری دستی</button></div></section><section id="homeView">
 <div id="radarTicker" class="radar-ticker" role="status" aria-label="اعلان‌های رادار دکووا"><span class="radar-ticker-brand">RADAR</span><div class="radar-ticker-viewport"><div class="radar-ticker-track"><span class="radar-ticker-copy">در حال دریافت اعلان‌های رادار…</span><span class="radar-ticker-copy" aria-hidden="true">در حال دریافت اعلان‌های رادار…</span></div></div></div>
@@ -228,10 +228,10 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 <script src="./firebase-config.js"></script>
 <script>
 (()=>{
-const APP_VERSION='1.16.19';
+const APP_VERSION='1.16.21';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 const $=id=>document.getElementById(id);
-const digits=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0);
+const digits=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0); const versionBadge=$('appVersionBadge'); if(versionBadge)versionBadge.textContent='نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
 const money=n=>digits(n)+' تومان';
 const jalali=iso=>{if(!iso)return '—';let d=new Date(iso+'T12:00:00');try{return new Intl.DateTimeFormat('fa-IR-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}catch(e){return iso}};
 let debts=[], movements=[], migrationNotes=[], invoices=[],generalTemplates=[], clients=[], customCategories=[], bankImports=[], serviceOrders=[], customerReceipts=[];const STORE='decova_state_v16', PREV=STORE+'_previous';let revision=null, blocked=false, pendingUnsavedChanges=false;

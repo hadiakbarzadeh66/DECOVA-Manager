@@ -1,6 +1,6 @@
 {
   "app": "DECOVA Manager",
-  "version": "1.16.19",
+  "version": "1.16.21",
   "channel": "stable-candidate",
-  "notes": "اصلاح بازیابی فایل پشتیبان و به‌روزرسانی PWA؛ خواندن نسخه از GitHub Raw و فعال‌سازی کنترل‌شده Service Worker."
+  "notes": "اصلاح نام کش Service Worker در نسخه اصلی و موبایل؛ هماهنگی نسخه سربرگ، manifest انتشار و سرویس آفلاین."
 }
