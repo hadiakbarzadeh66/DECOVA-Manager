@@ -1,0 +1,11 @@
+DECOVA 1.16.14 — LOCAL UPGRADE BUILD (NOT A PRODUCTION RELEASE CERTIFICATE)
+
+Incremental change on top of DECOVA 1.16.13-LOCAL-DEV. No rewrite, storage-key change, or change to the financial event model:
+- Customer aggregate receipt allocation now runs automatically as soon as the total customer deposit is entered.
+- Allocation priority is oldest project order date first (earliest project date with an outstanding balance). If that project's remaining balance is lower than the receipt, the remainder continues to the next oldest project.
+- Any amount left after all eligible project balances are covered remains as unallocated customer credit.
+- Per-project allocations remain visible and editable before saving, while the actual customer receipt is recorded only once.
+- Project costs remain entered against each individual project; no customer-level shared-cost feature was added.
+- Existing cash de-duplication, customerReceipts structure, project payment records, and localStorage key decova_state_v16 are retained.
+
+Validation: source syntax, targeted FIFO allocation scenarios, receipt total vs allocation/credit arithmetic, and ZIP integrity are checked. Real Android/browser end-to-end testing and restore testing with the user's own backup remain outstanding.

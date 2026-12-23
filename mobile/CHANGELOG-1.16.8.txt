@@ -1,0 +1,20 @@
+DECOVA 1.16.7 (TEST)
+
+- Added a standalone workshop service-order register for MDF cutting, edge banding, grooving and mitre work.
+- Service orders capture customer/contact, optional project link, board material/thickness/dimensions, sheet count, edge-band and groove lengths, quantity, unit rate, total, delivery date, notes and workflow status.
+- Added search and status/service-type filters, total summaries, status updates and deletion confirmation.
+- Added serviceOrders to the existing DECOVA state snapshot and validation/migration path. Older backups without this field load as an empty service-order list; existing project/payment/expense data remains on the existing decova_state_v16 key.
+- Updated service worker cache namespace to decova-v1-16-7.
+
+Important limitations:
+- This is a test build, not a release candidate.
+- Google Drive backup remains manual encrypted export/share; no automatic Drive API upload is configured.
+- Cloud sync requires the user's Firebase project configuration and a live integration test. The repository's firebase-config.js currently has blank config values.
+- UI testing must be completed on supported mobile and desktop browsers before release.
+
+Additional financial integrity work in 1.16.8:
+- Customer aggregate receipts are now first-class records with actual receipt amount, date, method, note and per-project allocations.
+- Any amount received but not allocated to a project remains visible as customer credit instead of being forced onto a project.
+- Cash flow records each aggregate receipt once; project-level payment allocations are excluded from duplicate cash-event counting.
+- Older aggregate payment rows that have receiptId but no parent receipt record are grouped once in cash flow for backward compatibility.
+- Added customerReceipts to snapshots and validation; old backups migrate with an empty list.

@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function valid() {
+      return request.resource.data.keys().hasOnly(['rev','payload','updatedAt'])
+        && request.resource.data.rev is int && request.resource.data.rev > 0
+        && request.resource.data.payload is string && request.resource.data.payload.toUtf8().size() <= 850000
+        && request.resource.data.updatedAt == request.time;
+    }
+    function hasHistory(uid) {
+      let h = getAfter(/databases/$(database)/documents/decovaUsers/$(uid)/history/$(string(request.resource.data.rev)));
+      return h.data == request.resource.data;
+    }
+    match /decovaUsers/{uid}/state/current {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && valid() && request.resource.data.rev == 1 && hasHistory(uid);
+      allow update: if owner(uid) && valid() && request.resource.data.rev == resource.data.rev + 1 && hasHistory(uid);
+      allow delete: if false;
+    }
+    match /decovaUsers/{uid}/history/{revision} {
+      allow read: if owner(uid);
+      allow create: if owner(uid) && valid() && revision == string(request.resource.data.rev)
+        && getAfter(/databases/$(database)/documents/decovaUsers/$(uid)/state/current).data == request.resource.data;
+      allow update, delete: if false;
+    }
+  }
+}

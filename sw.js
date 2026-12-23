@@ -1,24 +1,23 @@
 const APP_VERSION='1.16.17';
-const CACHE='decova-mobile-v1-16-17';
-const FILES=["./index.html","./excel-migration.mjs","./studio.js","./planner.js","./studio.css","./studio-115r.js","./planner-115r.js","./studio-115r.css","./photo-115.js","./photo-116.js","./planner-116.js","./studio-116.js","./studio-116.css","./cut-export.js","./photo-check.html","./firebase-config.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-192-v190.png","./icon-512-v190.png","./release.json"];
-// Dedicated mobile installation: isolated cache and /mobile/ scope, while localStorage remains shared on the same origin.
-self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>/^decova-mobile-v\d/.test(key)&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',event=>{
- const request=event.request;
- if(request.method!=='GET')return;
- const url=new URL(request.url),scope=new URL(self.registration.scope);
- if(url.origin!==scope.origin||!url.pathname.startsWith(scope.pathname))return;
- let asset=null;
- if(url.pathname===scope.pathname||url.pathname===new URL('index.html',scope).pathname)asset='./index.html';
- else asset=FILES.find(file=>new URL(file,scope).pathname===url.pathname);
+const CACHE='decova-v1-16-17';
+const FILES=['./index.html','./excel-migration.mjs','./studio.js','./planner.js','./studio.css','./studio-115r.js','./planner-115r.js','./studio-115r.css','./photo-115.js','./photo-116.js','./planner-116.js','./studio-116.js','./studio-116.css','./cut-export.js','./photo-check.html','./firebase-config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
+// Cache the complete release before activating. Do not mix HTML from a future release with old modules.
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^decova-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url),scope=new URL(self.registration.scope);
+ if(e.request.method!=='GET'||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ const asset=u.pathname===scope.pathname?'./index.html':FILES.find(f=>new URL(f,scope).pathname===u.pathname);
  if(!asset)return;
  const key=new URL(asset,scope);
+ // Config can be edited independently; use cached copy immediately, refresh for the next launch.
  if(asset==='./firebase-config.js'){
-  const refresh=caches.open(CACHE).then(async cache=>{const response=await fetch(key,{cache:'no-cache'});if(response.ok)await cache.put(key,response.clone());return response;});
-  event.respondWith(caches.open(CACHE).then(async cache=>await cache.match(key)||refresh));
-  return;
+  const cache=caches.open(CACHE);
+  const refresh=cache.then(async c=>{const r=await fetch(key,{cache:'no-cache'});if(r.ok)await c.put(key,r.clone());return r;});
+  e.waitUntil(refresh.then(()=>{},()=>{}));
+  e.respondWith(cache.then(async c=>await c.match(key)||refresh));return;
  }
- event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(key);if(cached)return cached;const response=await fetch(key);if(response.ok)await cache.put(key,response.clone());return response;})());
+ e.respondWith((async()=>{const c=await caches.open(CACHE);const cached=await c.match(key);if(cached)return cached;const r=await fetch(key);if(r.ok)await c.put(key,r.clone());return r;})());
 });
-self.addEventListener('message',event=>{if(event.data?.type==='DECOVA_GET_VERSION'){const port=event.ports?.[0];if(port)port.postMessage({version:APP_VERSION});}});
+
+self.addEventListener('message',e=>{if(e.data?.type==='DECOVA_GET_VERSION'){const port=e.ports?.[0];if(port)port.postMessage({version:APP_VERSION});}});

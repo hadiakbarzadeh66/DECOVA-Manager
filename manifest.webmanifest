@@ -1,10 +1,7 @@
 {
-  "id": "./",
-  "name": "DECOVA | دکووا",
+  "name": "DECOVA | تولیدی اکبرزاده",
   "short_name": "دکووا",
-  "description": "نسخه نصب مستقل موبایل دکووا",
-  "start_url": "./index.html?mobile_install=1",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#102a25",
   "theme_color": "#102a25",

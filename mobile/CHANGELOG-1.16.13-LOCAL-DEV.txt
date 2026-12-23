@@ -1,0 +1,29 @@
+DECOVA 1.16.13 — LOCAL UPGRADE BUILD (NOT YET A RELEASE CERTIFICATE)
+
+Incremental changes on top of the supplied 1.16.12-LOCAL source; no application rewrite and no storage-key change:
+- Added a persistent Home action in the header. It saves the currently committed application state, then returns to the daily dashboard; it warns that unsubmitted form contents are not saved.
+- Added homepage shortcuts to the existing menu sections and a top-of-dashboard project search synchronized with the project-book search.
+- Replaced the compact Jalali date dropdown with a month calendar grid showing all days in the month in one popup, with month navigation and Today/Clear actions; the popup opens upward when the lower screen edge would clip it.
+- Added the requested project expense category “هزینه خدمات”.
+- Added receivable filters for undelivered projects and overdue follow-up, retaining existing status filters and direct navigation to project receipt entry.
+- Added permanent deletion for invoices only after they have been voided, with a second confirmation.
+- Added one-click allocation of a customer aggregate receipt to the oldest active projects first; any remainder stays as customer credit. Existing manual allocation remains available.
+- Added customer-level summary totals for recorded project costs and unpaid project costs.
+- Added detailed confirmation summaries to general-expense settlement and debt settlement flows; cancellation leaves existing records unchanged.
+- Auto-allocation places records without an order date after projects with known order dates.
+
+Preservation and compatibility:
+- Existing localStorage key remains decova_state_v16.
+- Existing projects, customers, payments, expenses, receipts, invoices and service-order records are not reset or rewritten by this upgrade. No new required data fields were introduced.
+- Service Worker cache namespace updated to decova-v1-16-13.
+
+Validation performed for this package:
+- JavaScript syntax checked for the inline application script and all standalone .js/.mjs files.
+- Static HTML validation found 291 unique IDs; all 21 Service Worker precache assets are present.
+- Jalali calendar conversion and month-boundary helpers passed targeted Node checks; a synthetic oldest-first allocation example passed.
+- The customer receipt cash-flow de-duplication function is byte-identical to the supplied source; aggregate receipts remain counted once while allocations are reflected in project payment histories.
+
+Limitations before production release:
+- No real browser/Android interaction test was possible in this environment.
+- No user backup was supplied for restore/migration regression tests.
+- The ZIP is a local development upgrade candidate, not a browser- or mobile-certified production release. Test first with a duplicate/backup of the user's data.
