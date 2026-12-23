@@ -1,0 +1,16 @@
+DECOVA 1.16.9 (TEST)
+
+Service workshop expenses are now recorded in the financial books:
+- Creating a service order automatically records its full cost as an unpaid workshop-service expense.
+- If linked to a project, the expense is added to that project's costs under "خدمات کارگاهی".
+- If not linked to a project, the expense is recorded once as a general workshop expense.
+- Service order cards show recorded cost, amount paid and remaining balance.
+- Partial/full payments can be recorded from the service register. Each settlement is added once to cash outflow.
+- Existing service orders from older backups are not silently backfilled; each has an explicit "ثبت هزینه در حساب‌ها" action to avoid unintended financial entries.
+- Deleting a service order does not delete its financial expense or settlements.
+- Service order amount is treated as DECOVA's cost, not customer revenue.
+- Service worker cache namespace updated to decova-v1-16-9.
+
+Important:
+- This remains a test build. Browser/mobile interaction tests and full financial regression tests are still required.
+- Google Drive automatic API backup and multi-device cloud sync are not configured.

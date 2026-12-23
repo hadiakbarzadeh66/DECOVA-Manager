@@ -1,0 +1,17 @@
+DECOVA 1.16.12 — LOCAL / MANUAL BACKUP BUILD
+
+Changes from 1.16.11:
+- Keeps the Firebase cloud panel hidden on every page. Cloud sync remains deferred as requested; no background cloud initialization is performed.
+- Updates the visible application version to 1.16.12.
+- Updates the Service Worker cache namespace to decova-v1-16-12 so clients do not retain the previous app shell.
+
+Preserved functionality:
+- Existing localStorage key decova_state_v16 and compatible JSON backup/restore.
+- Manual encrypted portable backup and ordinary JSON export/restore with pre-restore snapshot.
+- Project initial payment amount/date and editable initial payment.
+- Receivables, invoices, customer accounts, workshop services, inventory, reports, financial dashboard, production tools, and project documentation present in the source.
+- Workshop service order cost is registered once as a project expense or general workshop payable; initial and subsequent settlements are attached to that expense/payable.
+
+Validation performed for this package:
+- JavaScript syntax checks, ZIP integrity, Service Worker precache-file existence, and backup migration/normalization check.
+- Full browser interaction testing could not be completed in this execution environment because Chromium navigation is blocked by the environment policy. Do not describe this build as browser-certified.
