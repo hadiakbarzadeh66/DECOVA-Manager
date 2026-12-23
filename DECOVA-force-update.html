@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>به‌روزرسانی DECOVA</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#20242b;font-family:Tahoma,Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}.card{width:min(100%,480px);background:#fff;border:1px solid #e3e6eb;border-radius:18px;padding:24px;box-shadow:0 10px 35px #1111}.brand{font-weight:800;letter-spacing:.08em;color:#9a7935;font-size:22px}.version{color:#667085;font-size:13px;margin-top:7px}.desc{line-height:1.9;margin:20px 0;color:#454b55;font-size:14px}button{border:0;border-radius:12px;padding:14px 18px;background:#a88742;color:#fff;font-weight:700;font-size:15px;width:100%;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.status{margin-top:16px;padding:12px;border-radius:10px;background:#f1f3f5;font-size:13px;line-height:1.8;min-height:48px;white-space:pre-wrap}.note{font-size:12px;color:#667085;line-height:1.8;margin-top:16px}.ok{background:#eaf7ef;color:#17663a}.err{background:#fff0f0;color:#a32626}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">DECOVA</div>
+  <div class="version">ابزار دریافت نسخه جدید 1.16.16</div>
+  <p class="desc">این صفحه برای به‌روزرسانی برنامه نصب‌شده روی گوشی است. ابتدا فایل‌های نسخه جدید را از مخزن دریافت و Service Worker قبلی را جایگزین می‌کند. اطلاعات محلی مشتریان و پروژه‌ها پاک نمی‌شود.</p>
+  <button id="start">شروع دریافت نسخه جدید</button>
+  <div id="status" class="status" role="status">برای شروع، دکمه بالا را بزنید. این صفحه را داخل Chrome و با اینترنت باز کنید.</div>
+  <div class="note">این صفحه نباید داخل فهرست فایل‌های کش Service Worker قرار بگیرد. پس از تکمیل، برنامه اصلی به‌صورت خودکار باز می‌شود. هیچ‌وقت گزینه پاک‌کردن داده‌های سایت یا حافظه برنامه را انتخاب نکنید.</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const EXPECTED='1.16.16';
+const $=id=>document.getElementById(id);
+const btn=$('start'),status=$('status');
+function say(message,kind=''){status.textContent=message;status.className='status'+(kind?' '+kind:'');}
+function readVersion(worker){return new Promise(resolve=>{
+  if(!worker||typeof MessageChannel==='undefined')return resolve(null);
+  const channel=new MessageChannel();let finished=false;
+  const done=value=>{if(finished)return;finished=true;clearTimeout(timer);try{channel.port1.close();}catch{}resolve(value||null);};
+  const timer=setTimeout(()=>done(null),1200);
+  channel.port1.onmessage=e=>done(e.data&&e.data.version);
+  try{worker.postMessage({type:'DECOVA_GET_VERSION'},[channel.port2]);}catch{done(null);}
+});}
+async function waitForExpected(reg,timeout=60000){
+ const end=Date.now()+timeout;
+ while(Date.now()<end){
+  const worker=reg.active;
+  if(worker&&worker.state==='activated'){
+   const version=await readVersion(worker);
+   if(version===EXPECTED)return true;
+  }
+  await new Promise(r=>setTimeout(r,700));
+ }
+ return false;
+}
+btn.addEventListener('click',async()=>{
+ btn.disabled=true;say('در حال اتصال به مخزن و بررسی نسخه منتشرشده…');
+ try{
+  if(!/^https?:$/.test(location.protocol)||!('serviceWorker'in navigator))throw new Error('این ابزار باید در Chrome و از طریق آدرس HTTPS اجرا شود.');
+  const releaseUrl=new URL('./release.json',location.href);releaseUrl.searchParams.set('check',String(Date.now()));
+  const response=await fetch(releaseUrl,{cache:'no-store',headers:{'Cache-Control':'no-cache'}});
+  if(!response.ok)throw new Error('فایل release.json از مخزن دریافت نشد. انتشار GitHub Pages را بررسی کنید.');
+  const release=await response.json();
+  if(String(release.version)!==EXPECTED)throw new Error('نسخه روی مخزن با این ابزار یکسان نیست. نسخه مخزن: '+String(release.version));
+  say('نسخه '+EXPECTED+' تأیید شد. در حال دریافت و نصب فایل‌های برنامه…');
+  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+  await reg.update();
+  const installed=await waitForExpected(reg);
+  if(!installed)throw new Error('نصب Service Worker نسخه جدید در زمان مجاز تأیید نشد. صفحه را نبندید؛ ابتدا اتصال اینترنت و انتشار فایل‌ها را بررسی کنید.');
+  say('نسخه جدید با موفقیت فعال شد. در حال بازکردن DECOVA…','ok');
+  setTimeout(()=>location.replace('./?decova_updated='+Date.now()),900);
+ }catch(error){say('به‌روزرسانی کامل نشد: '+(error&&error.message?error.message:String(error)),'err');btn.disabled=false;}
+});
+})();
+</script>
+</body>
+</html>
