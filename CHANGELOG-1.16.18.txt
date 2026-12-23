@@ -1,0 +1,5 @@
+DECOVA Manager 1.16.18
+
+- Fixed Android/PWA backup restore file selection by using a directly tappable native file input.
+- Applied to both the main app and the dedicated mobile app.
+- Preserved the existing local storage key and backup restore flow.

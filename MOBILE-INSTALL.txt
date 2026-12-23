@@ -1,4 +1,4 @@
-DECOVA mobile installation (v1.16.17)
+DECOVA mobile installation (v1.16.18)
 
 After copying the contents of this release into the GitHub Pages repository, the dedicated mobile PWA entry is:
 https://hadiakbarzadeh66.github.io/DECOVA-Manager/mobile/
