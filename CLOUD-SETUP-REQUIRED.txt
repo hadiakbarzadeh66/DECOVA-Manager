@@ -1,0 +1,25 @@
+DECOVA cloud configuration — required before enabling cloud features
+
+1) Direct Google Drive encrypted backups
+- In Google Cloud Console, select/create the project and enable Google Drive API.
+- Configure the OAuth consent screen for the intended Google account(s).
+- Create an OAuth Client ID of type Web application.
+- Add this Authorized JavaScript origin for the GitHub Pages deployment:
+  https://hadiakbarzadeh66.github.io
+- Put the resulting public client ID in firebase-config.js:
+  window.DECOVA_DRIVE_CLIENT_ID = "...apps.googleusercontent.com";
+- Do not put an OAuth client secret, service-account key, password, or private JSON key in the repository.
+- The app requests the narrow drive.file scope and creates/updates only its own backup files.
+- The latest encrypted file is DECOVA-AutoBackup.json. One encrypted daily snapshot is also retained as DECOVA-AutoBackup-YYYY-MM-DD.json.
+- The backup passphrase is never stored in localStorage. The user must enter it and authorize Drive again after a page/browser restart. Keep the passphrase separately; without it the encrypted files cannot be restored.
+
+2) Firebase multi-device synchronization (separate from Drive backup)
+- Create a Firebase Web App and populate apiKey, authDomain, projectId, and appId in firebase-config.js.
+- Enable Google Authentication and Cloud Firestore.
+- Deploy the repository's firestore.rules to the Firestore database.
+- Never use a Firebase service-account private key in this browser application.
+- Firebase configuration is currently blank, so cross-device Firestore synchronization is not active until configured and tested.
+
+3) Release checks
+- Test OAuth consent, first backup creation, update of the fixed file, daily snapshot creation, restore with the passphrase, offline queue, expired-token recovery, and a second device using the same Google account.
+- Do not publish a release or overwrite the GitHub deployment until these steps pass.

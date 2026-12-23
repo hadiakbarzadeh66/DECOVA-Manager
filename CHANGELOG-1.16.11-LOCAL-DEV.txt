@@ -1,0 +1,12 @@
+DECOVA 1.16.11 — LOCAL / MANUAL BACKUP DEVELOPMENT BUILD (NOT FOR RELEASE)
+
+- Preserves the 1.16.10 financial-integrity and workshop-service corrections.
+- Keeps the existing decova_state_v16 local data key and the compatible JSON backup/restore format.
+- Removes the unconfigured automatic Google Drive OAuth controls from the visible backup workflow.
+- Hides the Firebase cloud panel and disables background cloud initialization/synchronization in this local-only build.
+- Keeps encrypted portable manual backup, ordinary JSON export, restore validation, and pre-restore snapshot behavior.
+- Makes project descriptions open project details directly from the project list.
+- Makes project status pills clickable for controlled status changes; updates the shared project record and refreshes dependent views.
+- Updates the Service Worker cache namespace to decova-v1-16-11.
+
+Not a release candidate: browser/mobile interaction testing and full financial regression testing remain outstanding. Firebase/Drive cloud sync is intentionally disabled; no payment plan is required for this local-only build.

@@ -3,8 +3,8 @@
   "short_name": "دکووا",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#171717",
-  "theme_color": "#171717",
+  "background_color": "#102a25",
+  "theme_color": "#102a25",
   "lang": "fa",
   "dir": "rtl",
   "icons": [

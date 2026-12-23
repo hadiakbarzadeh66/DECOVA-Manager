@@ -1,0 +1,21 @@
+DECOVA 1.16.10 (DEVELOPMENT — NOT FOR RELEASE)
+
+Financial integrity fixes:
+- Restored the obligationRows and totals helpers accidentally missing from the preceding test build.
+- General workshop-service expenses now use the valid general-expense nature value, so saving does not fail normalization.
+- Workshop service orders capture the service provider, optional due date, initial amount paid and remaining payable.
+- Initial and subsequent service payments are recorded as settlements and enter cash outflow once; the full order cost is recorded once as project cost or general workshop expense.
+- Service pricing supports manual quantity, per-sheet, per-square-metre, per-edge-metre and per-groove/mitre-metre bases.
+- Missing service-expense links are shown as an accounting warning and cannot accept a payment that would otherwise be orphaned.
+- Local-state detection and Excel-import safety checks include service orders and aggregate customer receipts.
+- Restore now downloads a pre-restore snapshot before replacing existing local data.
+- Added workshop-service and edge-banding categories to the independent general-expense register.
+- Service register summaries show total order cost, paid amount, payable balance and orphaned accounting links.
+- Existing service records migrate with safe defaults; old order totals remain unchanged.
+- Updated app and service-worker cache identifiers to 1.16.10.
+
+Still not a release candidate:
+- Browser UI interaction tests are blocked by the execution environment's browser URL policy.
+- Direct encrypted Google Drive API backup flow is implemented (latest fixed file plus one daily dated snapshot, offline queue, retry, and session-only OAuth token/password). It cannot be activated or live-tested until the public OAuth Web Client ID is configured in firebase-config.js and Drive API is enabled.
+- Firebase cross-device synchronization also needs the user's Firebase Web App configuration and Firestore deployment.
+- Full accounting regression tests, restore tests and mobile/desktop testing remain required.
