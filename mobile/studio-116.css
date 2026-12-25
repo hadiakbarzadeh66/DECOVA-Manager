@@ -48,7 +48,3 @@ body:has(#stDrawUI.pl-full){overflow:hidden;overscroll-behavior:none}
 #studioHost .pl-legacy-measure{font-size:12px;color:#eac67e;}
 #studioHost .photo116help{font-size:13px;line-height:1.75;white-space:normal;}
 #studioHost .photo116help a{color:inherit;text-decoration:underline;}#studioHost .photo116help button{width:auto;min-height:40px;}#decovaLiveCamera #dcPermissionHelp{font-size:13px;line-height:1.7;}
-
-/* 1.16.34 searchable project selector */
-#stProjectSearch,#stCutProjectSearch{width:100%;min-height:44px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line,#53645d);border-radius:10px;background:var(--field,#172a25);color:inherit;font:inherit;box-sizing:border-box}
-#stProjectSearch:focus,#stCutProjectSearch:focus{outline:2px solid var(--gold,#c5a15b);outline-offset:1px}

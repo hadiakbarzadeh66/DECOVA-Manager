@@ -1,0 +1,17 @@
+DECOVA Manager 1.16.36 — VERSION SYNC, PROJECT SEARCH, MDF CALCULATOR
+
+- Synchronized APP_VERSION in both main entry points, both service workers, and both release.json files to 1.16.36.
+- Changed both service-worker cache names to 1.16.36.
+- Added a visible search field before project selectors in Inventory issue, Production, Services, and Capture workflows.
+- Added project search in Studio Design and Studio Cut project selectors.
+- Search matches customer names and project descriptions, supports Persian text, and filters the existing select options while preserving current selection when it matches.
+- Expanded the personal MDF piece calculator: select a sheet from the Material Price Bank or enter dimensions and price manually; add/remove multiple rows; optional row description and quantity; live per-row price and grand total; cm/mm units; optional extra/waste percentage.
+- Preserved existing non-piece calculators, material bank, financial data model, and backup/restore code.
+- Started from the full original repository and preserved the complete Studio module.
+
+Verification:
+- JavaScript syntax checks passed for both entry points and both Studio modules.
+- Desktop/mobile main HTML and Studio modules are identical.
+- Both service workers and release metadata match APP_VERSION 1.16.36.
+- All precache entries exist in each deployment folder.
+- Android PWA behavior still requires physical-device confirmation.

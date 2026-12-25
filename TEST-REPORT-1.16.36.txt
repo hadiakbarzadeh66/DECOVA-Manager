@@ -1,0 +1,14 @@
+DECOVA Manager 1.16.36 — STATIC TEST REPORT
+
+Passed:
+- Node syntax check: index inline scripts extracted for check, studio-116.js, mobile/studio-116.js, planner-116.js and mobile/planner-116.js.
+- Desktop/mobile index.html files are byte-identical.
+- Desktop/mobile Studio modules are byte-identical.
+- APP_VERSION, service worker versions/cache names, and release.json versions are synchronized to 1.16.36.
+- Service worker precache files exist in both root and mobile folders.
+- Search controls added to issueProject, prodProject, svcProject, capProject, stProject, and stCutProject.
+- Existing calculator types area, edge, weight, waste, sale retained.
+- Full Studio module preserved; no finance schema or backup/restore logic changed.
+
+Not device-tested:
+- Installed Android PWA update, search keyboard/filter interaction, and calculator behavior require on-device confirmation.
