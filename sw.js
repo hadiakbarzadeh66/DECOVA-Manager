@@ -1,5 +1,5 @@
-const APP_VERSION='1.16.27';
-const CACHE='decova-v1-16-27';
+const APP_VERSION='1.16.29';
+const CACHE='decova-v1-16-29';
 const FILES=['./index.html','./excel-migration.mjs','./studio.js','./planner.js','./studio.css','./studio-115r.js','./planner-115r.js','./studio-115r.css','./photo-115.js','./photo-116.js','./planner-116.js','./studio-116.js','./studio-116.css','./cut-export.js','./photo-check.html','./firebase-config.js','./manifest.webmanifest','./release.json','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
 // Cache the complete release before activating. Do not mix HTML from a future release with old modules.
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
