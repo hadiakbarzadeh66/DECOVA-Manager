@@ -1,0 +1,6 @@
+DECOVA Manager 1.16.27
+
+- Restored the known-working 1.16.3 backup restore trigger: importBtn calls importFile.click().
+- Restored the 1.16.3-style explicit label/input association for Excel JSON file selection.
+- Preserved the 1.16.26 application features and data model.
+- Updated desktop/mobile release metadata and service-worker cache versions.
