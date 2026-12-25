@@ -1,0 +1,11 @@
+DECOVA Manager 1.16.33 — ANDROID PWA FILE PICKER FIX
+
+- Replaced the transparent file-input overlay nested inside a label with a dedicated native button and a separate file input.
+- Added a synchronous importBtn click handler that invokes importFile.click() directly within the user's tap gesture, important for Android installed PWAs.
+- Kept the existing importFile change handler, FileReader path, encryption/decryption, validation, safety snapshot, rollback, and IndexedDB restore logic unchanged.
+- Applied the same entry-point change to desktop and mobile folders.
+- Bumped release metadata and service-worker cache names to 1.16.33.
+
+Device verification:
+- The native Android PWA file-picker must still be confirmed on the user's phone.
+- Test restoration with a disposable backup first; do not overwrite the only copy of important data.

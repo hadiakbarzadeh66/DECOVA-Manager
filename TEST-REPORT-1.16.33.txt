@@ -1,0 +1,14 @@
+DECOVA Manager 1.16.33 — STATIC TEST REPORT
+
+Passed:
+- Desktop and mobile index.html are byte-identical after patch.
+- importBtn is a native button, separate from importFile.
+- importBtn.onclick synchronously invokes importFile.click() within the tap handler.
+- Existing importFile onchange handler and FileReader implementation retained.
+- Existing restore/decryption/validation/rollback logic retained.
+- Both service workers use version 1.16.33 and new cache names.
+- Both release.json files report version 1.16.33.
+
+Not verified:
+- Native Android PWA picker opening on a physical phone.
+- Actual backup restoration on the user's live data. Test with a disposable backup first.
