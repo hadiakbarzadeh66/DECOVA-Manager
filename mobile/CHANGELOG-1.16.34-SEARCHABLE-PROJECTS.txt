@@ -1,0 +1,13 @@
+DECOVA Manager 1.16.34 — SEARCHABLE PROJECT PICKER
+
+- Added a live text search field above the project selector in DECOVA DESIGN > Documents.
+- Added the same live text search field in DECOVA CUT > Cut List.
+- Search matches customer/project display names, supports Persian text, and filters the native select options as the user types.
+- The native select and its existing change handlers remain in place; selecting a result follows the existing project-loading path.
+- Applied the shared Studio module and stylesheet to desktop and mobile copies.
+- Bumped both service-worker cache versions and release metadata to 1.16.34.
+- No financial data, Studio records, IndexedDB schema, or backup/restore logic was changed.
+
+Verification boundary:
+- Static source and JavaScript syntax checks passed.
+- Actual typing and selection should be confirmed on the installed Android PWA.

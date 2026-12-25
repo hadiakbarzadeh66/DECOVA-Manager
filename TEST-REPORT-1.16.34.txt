@@ -1,0 +1,13 @@
+DECOVA Manager 1.16.34 — STATIC TEST REPORT
+
+Passed:
+- Desktop/mobile Studio JS files are identical.
+- Desktop/mobile Studio CSS files are identical.
+- Both release.json files report 1.16.34.
+- Both service workers use 1.16.34 and distinct new cache names.
+- Search controls are present in both Studio project-selection views.
+- Existing select IDs and onchange handlers are preserved.
+- No backup, restore, finance, or IndexedDB schema code was modified.
+
+Not device-tested:
+- Android keyboard behavior and filtered native picker interaction must be confirmed on the user's phone.
