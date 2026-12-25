@@ -1,0 +1,14 @@
+DECOVA Manager 1.16.32 — FULL BACKUP / RECOVERY CANDIDATE
+
+- Replaced finance-only encrypted backup with a single encrypted full backup containing financial state, IndexedDB production records and attachments, and the private Excel migration draft.
+- Kept compatibility with legacy plain JSON and encrypted financial backups. Studio-only backups remain restorable through Studio > Backup.
+- Added recovery path that can restore a validated backup even when local state loading marked the app as blocked/corrupt; concurrent changes are still detected.
+- Preserves the pre-restore financial state and performs rollback of financial state, Studio IndexedDB records and Excel draft if any restore stage fails.
+- Uses FileReader for Android/browser file reading compatibility.
+- Restores the previous-state safeguard removed in 1.16.30/1.16.31.
+- Tracks changes to both financial and Studio data for the full-backup reminder.
+- Preserves decova_state_v16 and existing data schema; no automatic deletion or reset.
+
+Validation performed: ZIP CRC, JavaScript syntax, duplicate HTML IDs, service-worker precache existence, legacy JSON normalization tests (schema v8 and v10), encrypted backup round-trip, and wrong-password rejection.
+
+Limitations: Device-level Android PWA file picker, Google Drive share-sheet behavior, and live IndexedDB restore must still be confirmed on the user's phone. Do not treat static checks as a substitute for that final device test.

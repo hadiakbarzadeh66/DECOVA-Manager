@@ -1,0 +1,21 @@
+DECOVA Manager 1.16.32 — TEST REPORT
+
+Passed checks:
+- ZIP archive integrity (CRC test).
+- JavaScript syntax checks for the app, mobile app, service workers, and all packaged JS/MJS modules.
+- No duplicate HTML element IDs in desktop or mobile app entry points.
+- Every service-worker precache asset exists in its corresponding release folder.
+- Desktop and mobile entry-point versions and release metadata both report 1.16.32.
+- Legacy financial JSON backup normalization tests using available version-8 and version-10 backup samples.
+- Encrypted full-backup envelope round-trip using PBKDF2-SHA256 / AES-256-GCM.
+- Wrong-password rejection.
+- Studio backup record validation tests for empty sets, notes, materials, file attachments, photo attachments, and duplicate IDs.
+- Static inspection confirms the blocked-state guard no longer prevents a validated restore, and the previous local financial state is preserved before replacement.
+
+Not yet verified on a physical Android device:
+- Native Android PWA file picker interaction.
+- Download-manager handling of the encrypted file.
+- Google Drive share-sheet behavior.
+- Live IndexedDB replacement/rollback on the user's phone.
+
+This is a release candidate, not a claim of completed physical-device certification. Test with a disposable/synthetic dataset or a separate device before restoring the only copy of real workshop data.
