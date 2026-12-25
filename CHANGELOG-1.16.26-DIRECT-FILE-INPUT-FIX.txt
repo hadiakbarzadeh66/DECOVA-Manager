@@ -1,0 +1,8 @@
+DECOVA Manager 1.16.26
+
+- Replaced hidden/programmatically opened file inputs with visible native file inputs in desktop and mobile pages.
+- Preserved existing file change handlers and restore safety checks.
+- Kept inventory catalog and all existing project data logic unchanged.
+- App version badge and service-worker cache version updated.
+
+No Android device test was performed; verify file picker behavior on the phone before relying on restore.

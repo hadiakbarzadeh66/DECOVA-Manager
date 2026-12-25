@@ -1,4 +1,4 @@
-const APP_VERSION='1.16.25';
+const APP_VERSION='1.16.26';
 const CACHE='decova-v1-16-25';
 const FILES=['./index.html','./excel-migration.mjs','./studio.js','./planner.js','./studio.css','./studio-115r.js','./planner-115r.js','./studio-115r.css','./photo-115.js','./photo-116.js','./planner-116.js','./studio-116.js','./studio-116.css','./cut-export.js','./photo-check.html','./firebase-config.js','./manifest.webmanifest','./release.json','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
 // Cache the complete release before activating. Do not mix HTML from a future release with old modules.
