@@ -1,0 +1,8 @@
+DECOVA Manager 1.16.31
+
+- Fixed backup restore picker markup: applied the CSS hook classes to the actual label and visible label span.
+- Kept the native file input over the full tappable area for Android PWA.
+- Kept the existing JSON parsing, password/decryption, validation, and apply flow unchanged.
+- Updated app version, release metadata, and service-worker cache identifiers.
+
+Device-level Android restore testing is still required. Test with a disposable backup before restoring real data.
