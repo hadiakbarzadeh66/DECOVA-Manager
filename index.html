@@ -232,7 +232,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 <script src="./firebase-config.js"></script>
 <script>
 (()=>{
-const APP_VERSION='1.16.36';
+const APP_VERSION='1.16.37';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 const $=id=>document.getElementById(id);
 const digits=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0); const versionBadge=$('appVersionBadge'); if(versionBadge)versionBadge.textContent='نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);

@@ -48,3 +48,5 @@ body:has(#stDrawUI.pl-full){overflow:hidden;overscroll-behavior:none}
 #studioHost .pl-legacy-measure{font-size:12px;color:#eac67e;}
 #studioHost .photo116help{font-size:13px;line-height:1.75;white-space:normal;}
 #studioHost .photo116help a{color:inherit;text-decoration:underline;}#studioHost .photo116help button{width:auto;min-height:40px;}#decovaLiveCamera #dcPermissionHelp{font-size:13px;line-height:1.7;}
+
+#studioHost .st-table-wrap{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}#studioHost .st-piece-table{width:100%;min-width:560px;border-collapse:collapse;text-align:center}#studioHost .st-piece-table th,#studioHost .st-piece-table td{padding:7px 5px;border-bottom:1px solid var(--line);white-space:nowrap}#studioHost .st-piece-table input{width:76px;max-width:100%;padding:8px 4px;text-align:center}#studioHost .st-piece-table tfoot th{background:var(--surface, #f5f5f5);font-weight:800}#studioHost .st-piece-remove{min-width:30px;padding:5px 8px}
