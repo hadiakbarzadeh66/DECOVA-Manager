@@ -1,5 +1,5 @@
-const APP_VERSION='1.16.39';
-const CACHE='decova-mobile-v1-16-39';
+const APP_VERSION='1.16.40';
+const CACHE='decova-mobile-v1-16-40';
 const FILES=["./index.html","./searchable-select.js","./excel-migration.mjs","./studio.js","./planner.js","./studio.css","./studio-115r.js","./planner-115r.js","./studio-115r.css","./photo-115.js","./photo-116.js","./planner-116.js","./studio-116.js","./studio-116.css","./cut-export.js","./photo-check.html","./firebase-config.js","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-192-v190.png","./icon-512-v190.png","./release.json"];
 // Dedicated mobile installation: isolated cache and /mobile/ scope, while localStorage remains shared on the same origin.
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(file=>new Request(new URL(file,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
