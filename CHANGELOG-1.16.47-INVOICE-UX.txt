@@ -1,0 +1,7 @@
+DECOVA Manager 1.16.47
+- Added editable quantity field (default 1) beside each selectable invoice project.
+- Project selection transfers the chosen quantity into the invoice line and recalculates totals.
+- Customer name and phone are shown once as a compact summary when a customer record is selected; manual fields remain for manual invoices.
+- Invoice form order is customer/projects, date/document type, then invoice items.
+- Project-linked invoice rows use numeric unit label "عدد" instead of "پروژه".
+- No changes to payment allocation, receipts, cash ledger, backup schema, or existing invoice records.

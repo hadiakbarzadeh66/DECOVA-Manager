@@ -1,0 +1,10 @@
+DECOVA Manager 1.16.47 — Static validation
+- Root and mobile inline JavaScript: node --check passed.
+- Root and mobile service workers: node --check passed.
+- Root/mobile app version and release manifests: 1.16.47.
+- Invoice project checklist includes editable quantity field defaulting to 1.
+- Selected project's quantity is copied into invoice row and recalculates line/total.
+- Customer name/phone are compact single summary for selected customer; manual fields remain for manual invoice.
+- Project-linked row unit label normalized to عدد.
+- No changes made to receipt allocation or financial storage schema.
+- Not device-tested; verify with a backup and a test invoice before production use.
