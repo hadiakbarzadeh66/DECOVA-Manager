@@ -1,0 +1,12 @@
+DECOVA Manager 1.16.48 - Verification
+
+Verified:
+- Root and mobile invoice forms hide only project-linked item rows (DOM remains intact for invoice calculations and preview).
+- The project checklist and its per-project quantity controls remain present.
+- The Add Row button remains present for manually entered unregistered goods/services.
+- Root and mobile APP_VERSION and service-worker cache identifiers are 1.16.48.
+- Embedded JavaScript syntax checks passed with Node.js for root and mobile index.html.
+- No changes were made to receipt allocation, cash ledger, backup schema, or invoice storage/validation logic.
+
+Not verified:
+- Full interactive browser/mobile runtime testing was not performed in this environment.

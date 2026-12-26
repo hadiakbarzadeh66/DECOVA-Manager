@@ -1,0 +1,5 @@
+DECOVA Manager 1.16.48
+- Hide project-linked rows from the invoice form because selected projects are already shown in the project checklist.
+- Keep selected project quantities and amounts in invoice calculations and preview.
+- Keep the Add Row control and visible manual rows for additional unregistered goods/services.
+- No changes to receipt allocation, cash ledger, backup schema, or existing invoice records.
