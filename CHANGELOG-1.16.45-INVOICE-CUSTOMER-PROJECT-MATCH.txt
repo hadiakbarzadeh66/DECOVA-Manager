@@ -1,0 +1,3 @@
+DECOVA Manager 1.16.45
+
+Invoice project selection now gathers eligible projects across records sharing the selected customer name and compatible phone number, rather than restricting the list to a single customerId group. Invoice validation uses the same customer identity rule. Customer receipt allocation logic and data schema are unchanged.
