@@ -1,0 +1,8 @@
+DECOVA Manager 1.16.39 — گزارش بررسی ایستا
+
+- بررسی نحوی Node.js: searchable-select.js، studio-116.js، mobile/studio-116.js، sw.js و mobile/sw.js موفق.
+- بررسی نحوی اسکریپت inline هر دو index.html موفق.
+- نسخه APP_VERSION، کش سرویس‌ورکر و release.json در هر دو مسیر روی 1.16.39 تنظیم شد.
+- فایل searchable-select.js در precache هر دو سرویس‌ورکر قرار گرفت.
+- فایل‌های ریشه و mobile برای index.html و searchable-select.js هماهنگ شدند.
+- تست تعاملی روی مرورگر/گوشی واقعی در این محیط انجام نشده است.
