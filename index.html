@@ -127,7 +127,30 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 .global-search-result small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.7}
 .global-search-empty{padding:12px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:520px){.global-project-search{margin-top:7px}#globalSearch{min-height:40px;font-size:13px}.global-search-results{max-height:48vh}}
-</style>\n</head>
+</style>\n
+<style id="decova-header-radar-refine-11642">
+/* 1.16.42: centered brand block and quiet, refined information tickers */
+.top{display:grid;grid-template-columns:minmax(70px,1fr) auto minmax(70px,1fr);align-items:center;gap:8px;direction:ltr}
+#navToggle{justify-self:start}
+.brand-wrap{justify-self:center;display:flex;justify-content:center;align-items:center;text-align:center;min-width:0}
+.brand-wrap>div{text-align:center}
+.brand-wrap .brand,.brand-wrap .sub,.brand-wrap .header-date{text-align:center}
+.header-controls{justify-self:end;align-items:flex-end}
+.radar-ticker{position:relative;gap:8px;margin:0 0 8px;padding:7px 12px;border:1px solid #dce9df;border-right:3px solid #6c9b7c;border-radius:9px;background:linear-gradient(90deg,#f7faf7 0%,#edf4ee 100%);color:#365b45;box-shadow:0 2px 7px #183b2410;direction:ltr}
+.radar-ticker:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#6b9b79;box-shadow:0 0 0 3px #6b9b791c}
+.radar-ticker-viewport{min-width:0;overflow:hidden;flex:1}
+.radar-ticker-track{display:flex;align-items:center;width:max-content;animation:decovaTickerLtr 52s linear infinite;will-change:transform}
+.radar-ticker-copy{display:block;flex:0 0 auto;white-space:nowrap;padding:0 18px;font-size:11.5px;font-weight:600;line-height:1.8;direction:rtl;unicode-bidi:plaintext;color:#45634e}
+.stats-ticker{margin:0 0 11px;padding:7px 0;border:1px solid #e1e9e2;border-radius:9px;background:linear-gradient(90deg,#f8faf8,#eef4ef);color:#3c5a45;box-shadow:none}
+.stats-ticker-track{gap:15px;animation-duration:56s}
+.stats-item{gap:5px;padding:0 4px;font-size:11.5px}
+.stats-item small{color:#708276;font-size:10.5px}
+.stats-item strong{color:#28563a;font-size:12px}
+.stats-sep{color:#a2b5a5;font-size:7px}
+@media(max-width:520px){.top{grid-template-columns:62px minmax(0,1fr) 62px;gap:5px}.brand{font-size:18px}.sub{font-size:11px}.header-date{font-size:10px}.header-controls{gap:3px}.header-controls .badge{font-size:9px;padding:5px 7px}.radar-ticker{padding:6px 9px;margin-bottom:7px}.radar-ticker-copy{font-size:11px;padding:0 13px}.stats-ticker{padding:6px 0}.stats-item{font-size:10.5px}.stats-item small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.radar-ticker-track,.stats-ticker-track{animation:none;transform:none}}
+</style>
+</head>
 <body>
 <header><div class="top"><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><span class="badge" id="appVersionBadge">نسخه ۱.۱۶.۴۱</span><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div><div class="global-project-search" id="globalProjectSearch"><input id="globalSearch" type="search" autocomplete="off" placeholder="جست‌وجوی سریع پروژه یا مشتری…" aria-label="جست‌وجوی سریع پروژه‌ها" aria-expanded="false" aria-controls="globalSearchResults"><div id="globalSearchResults" class="global-search-results hidden" role="listbox" aria-label="نتایج پروژه‌ها"></div></div></header>
 <section class="panel" style="max-width:850px;margin:12px auto" id="cloudPanel"><div class="brand-wrap"><img class="small-logo" src="./icon-192.png" alt="دکووا"><h2 class="title">حساب و پشتیبان ابری</h2></div><p id="cloudStatus" class="notice" role="status">حالت محلی — بررسی اتصال ابری</p><p id="cloudAccount" class="muted"></p><div class="actions"><button id="cloudLogin">ورود با حساب گوگل</button><button id="cloudLogout" class="secondary hidden">خروج از حساب</button><button id="cloudSync" class="secondary hidden">بررسی همگام‌سازی</button><button id="cloudUseRemote" class="secondary hidden">دریافت نسخه ابری</button><button id="cloudUseLocal" class="gold hidden">ارسال نسخه محلی</button><button id="cloudHistory" class="secondary hidden">تاریخچه پشتیبان ابری</button><button id="offlineOpen" class="secondary hidden">باز کردن اطلاعات محلی در حالت آفلاین</button></div><p class="muted">فقط پس از پیام تأیید ذخیره ابری، اطلاعات روی دستگاه دیگر قابل بازیابی هستند. در تعارض، ادغام خودکار انجام نمی‌شود.</p></section><main id="appMain">
@@ -263,7 +286,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 <script src="./firebase-config.js"></script>
 <script>
 (()=>{
-const APP_VERSION='1.16.41';
+const APP_VERSION='1.16.42';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 const $=id=>document.getElementById(id);
 const digits=n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0); const versionBadge=$('appVersionBadge'); if(versionBadge)versionBadge.textContent='نسخه '+APP_VERSION.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
