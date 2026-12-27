@@ -1,0 +1,15 @@
+DECOVA Manager 1.16.52 — Verification report
+
+PASS — Both source ZIP archives opened and passed ZIP integrity checks before work began.
+PASS — JavaScript syntax check for the inline application script, studio-116.js, planner-116.js, photo-116.js, cut-export.js, searchable-select.js, mdf-calculator.js, and both service workers.
+PASS — HTML structural scan: no duplicate IDs in desktop or mobile index.html.
+PASS — Local asset scan: no missing local references in desktop or mobile index.html.
+PASS — Service-worker precache scan: all 17 listed assets exist in both desktop and mobile scopes.
+PASS — Desktop/mobile shared index, studio module, and calculator module are byte-identical.
+PASS — Active runtime scan: no Firebase/cloud panel, authentication, Firestore, cloud metadata, or Firebase config references remain in active runtime files.
+PASS — Backup password checks: new backup creation accepts a minimum of 4 characters in full and studio backup flows; restore does not impose a new minimum, preserving compatibility with older passwords. Encryption format and key-derivation parameters were not changed.
+PASS — Calculator pure-function tests: standard area pricing, quantity multiplication, waste percentage, rotated fit, and oversize rejection.
+
+NOT RUN — Full browser interaction test. Chromium navigation to both localhost and file URLs was blocked by the environment's administrator policy (ERR_BLOCKED_BY_ADMINISTRATOR). Therefore real-device verification of Android file picker behavior, IndexedDB material-bank reads, customer navigation, and PWA installation/update remains outstanding.
+
+IMPORTANT — This is a static/code-level verification report, not a claim that end-to-end testing on a phone has passed.

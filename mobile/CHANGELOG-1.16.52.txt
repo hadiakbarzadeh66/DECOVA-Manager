@@ -1,0 +1,11 @@
+DECOVA Manager 1.16.52 — Local-only maintenance release
+
+- Added a standalone MDF sheet-price calculator shortcut on the home page. It reads the existing local material price bank from IndexedDB and calculates custom piece prices by area, quantity, and optional waste percentage. The Maps & Documents workspace remains separate.
+- Fixed global search to return independent customer records as well as projects, with Persian/Arabic text and phone normalization.
+- Moved customer financial history into a dedicated customer-detail view with a return action.
+- Reduced the minimum password length for newly created encrypted full and studio backups from 12 to 4 characters. The existing PBKDF2-SHA256 / AES-256-GCM format is unchanged; old encrypted backups remain compatible.
+- Retained the save-file picker when supported, with browser-download fallback where it is not.
+- Removed active cloud authentication/synchronization UI and runtime code, Firebase configuration/rules, cloud setup guide, and unused legacy runtime assets. Local financial data and IndexedDB document data remain local; no cloud synchronization is introduced.
+- Updated desktop and mobile service-worker cache identifiers and precache assets.
+
+No existing user data is bundled with this release. Original source archives were not modified.
