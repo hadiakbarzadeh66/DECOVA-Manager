@@ -1,0 +1,4 @@
+DECOVA Manager v1.16.68
+- Restored the project-list click handler to the exact v1.16.3 implementation.
+- Restored the original strict ID lookup at the entry of detail(), while preserving the current detail renderer and other features.
+- Desktop/mobile version and service-worker cache identifiers aligned.
