@@ -1,4 +1,4 @@
-DECOVA Manager 1.16.67 — Detail Rendering Guard and Customer Navigation
+DECOVA Manager 1.16.68 — Detail Rendering Guard and Customer Navigation
 
 Root-cause finding:
 - The previous diagnostic wrapper for detail() was embedded inside detail() itself, after the initial calculations and HTML generation. Therefore errors before that point were not caught, and the first failed render could leave a blank detail screen.
@@ -9,7 +9,7 @@ Changes:
 - Invalid legacy payment/expense/check entries are normalized to inert objects for rendering; expense settlement collections are guarded. No project records are removed.
 - Corrected customer detail return route.
 - Global search now validates the target before hiding the result list and uses findClientGroup for customer resolution.
-- Desktop/mobile HTML copies, release manifests, and service-worker versions/cache IDs aligned to 1.16.67.
+- Desktop/mobile HTML copies, release manifests, and service-worker versions/cache IDs aligned to 1.16.68.
 
 Data and scope:
 - No storage key, project/customer schema, backup format, or record migration changed.
