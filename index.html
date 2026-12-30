@@ -292,7 +292,7 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 
 <script>
 (()=>{
-const APP_VERSION='1.16.60';
+const APP_VERSION='1.16.61';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -481,6 +481,41 @@ $('closeCustomerHistory').onclick=()=>show('customers');$('customerInvoice').onc
 // Diagnostic safety boundary for customer account rendering.
 const __decovaCustomerHistoryCore=customerHistory;
 customerHistory=function(key){try{return __decovaCustomerHistoryCore(key);}catch(err){console.error('[DECOVA customerHistory render]',{key,error:err,stack:err?.stack});try{show('customerDetail');const host=$('customerHistory');if(host){host.classList.remove('hidden');host.innerHTML=`<section class="panel"><h3>خطا در نمایش پرونده مشتری</h3><p>اطلاعات مشتری و پروژه‌ها دست‌نخورده باقی مانده‌اند.</p><p class="mini">${esc(err?.message||String(err))}</p><p class="mini">از این پیام عکس بفرستید تا خطای دقیق اصلاح شود.</p></section>`;}}catch(renderErr){console.error('[DECOVA customerHistory diagnostic display failed]',renderErr);}return false;}};
+function decovaSearchDiagnostic(stage,detail){
+ try{
+  let box=$('globalSearchResults');
+  let panel=$('customerHistory');
+  if(panel&&stage==='render-error'){panel.classList.remove('hidden');panel.innerHTML=`<section class="panel" style="border:2px solid #b45309"><h3>گزارش خطای بازکردن مشتری</h3><p><b>مرحله:</b> ${esc(stage)}</p><p><b>شرح:</b> ${esc(detail||'نامشخص')}</p><p class="mini">اطلاعات ذخیره‌شده تغییری نکرده است. از این پیام تصویر بفرستید.</p></section>`;}
+  console.error('[DECOVA SEARCH DIAGNOSTIC]',stage,detail);
+ }catch(e){console.error('[DECOVA diagnostic failed]',e);}
+}
+const __decovaOpenSearchTarget=openGlobalSearchTarget;
+openGlobalSearchTarget=function(item){
+ const kind=item?.dataset?.globalCustomer?'customer':item?.dataset?.globalProject?'project':'unknown';
+ const key=item?.dataset?.globalCustomer||item?.dataset?.globalProject||'';
+ try{
+  if(!item){decovaSearchDiagnostic('missing-result-item','نتیجه انتخاب‌شده در دسترس نیست');return;}
+  if(kind==='customer'&&!key){decovaSearchDiagnostic('missing-customer-id','شناسه مشتری خالی است');return;}
+  if(kind==='customer'){
+   const g=findClientGroup(key);
+   if(!g){decovaSearchDiagnostic('customer-lookup-failed','شناسه انتخاب‌شده در اطلاعات مشتری پیدا نشد: '+key);return;}
+  }
+  __decovaOpenSearchTarget(item);
+ }catch(err){
+  decovaSearchDiagnostic('click-handler-error',err?.stack||err?.message||String(err));
+ }
+};
+const __decovaCustomerHistory=customerHistory;
+customerHistory=function(key){
+ try{
+  const g=findClientGroup(key);
+  if(!g){decovaSearchDiagnostic('customer-not-found','شناسه: '+String(key));return false;}
+  __decovaCustomerHistory(key);
+ }catch(err){
+  decovaSearchDiagnostic('render-error',err?.stack||err?.message||String(err));
+  return false;
+ }
+};
 $('customerList').onclick=e=>{let b=e.target.closest('[data-customer]');if(b)customerHistory(b.dataset.customer);};$('customerSearch').addEventListener('input',renderCustomers);
 function fillSelect(id,items,placeholder){const el=$(id);if(!el)return;const old=el.value;el.innerHTML=(placeholder?'<option value="">'+placeholder+'</option>':'')+items; if([...el.options].some(o=>o.value===old))el.value=old}
 function renderInventory(){fillSelect('issueProject',data.filter(p=>isActive(p)&&!p.archived).map(p=>`<option value="${esc(p.id)}">${esc(p.customer)} — ${esc(p.description)}</option>`).join(''),'انتخاب پروژه');fillSelect('stockItem',inventory.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${digits(x.qty)} ${esc(x.unit)})</option>`).join('')+'<option value="__other__">سایر (تعریف کالای جدید)</option>','انتخاب کالا');$('stockOtherWrap').classList.toggle('hidden',$('stockItem').value!=='__other__');$('stockItem').onchange=()=> $('stockOtherWrap').classList.toggle('hidden',$('stockItem').value!=='__other__');fillSelect('issueItem',inventory.map(x=>`<option value="${esc(x.id)}">${esc(x.name)} (${digits(x.qty)} ${esc(x.unit)})</option>`).join(''),'انتخاب کالا');$('inventoryList').innerHTML=inventory.length?inventory.map(x=>`<div class="project"><div class="row"><b>${esc(x.name)}</b><span class="pill">${esc(x.unit)}</span></div><div class="meta">موجودی: <b>${digits(x.qty)}</b> | میانگین بهای واحد: ${money(x.cost)}<br>ارزش موجودی: ${money(x.qty*x.cost)} | حد هشدار: ${digits(x.min||0)} ${x.qty<=Number(x.min||0)?' — <b style="color:var(--red)">نیاز به سفارش</b>':''}</div><div class="actions"><button class="danger" data-invdel="${esc(x.id)}">حذف کالای بدون سابقه</button></div></div>`).join(''):'<div class="empty">هنوز کالایی تعریف نشده است.</div>';}
