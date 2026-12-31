@@ -1,6 +1,6 @@
 {
   "app": "DECOVA Manager",
-  "version": "1.16.71",
+  "version": "1.16.72",
   "channel": "stable",
   "notes": "رفع خطای توقف ناوبری به‌علت نبودن عنصر قدیمی stats؛ اصلاح بازشدن جزئیات پروژه."
 }

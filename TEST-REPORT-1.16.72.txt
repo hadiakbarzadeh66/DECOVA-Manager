@@ -1,0 +1,13 @@
+DECOVA Manager 1.16.72 — گزارش کنترل ایستا
+
+موارد بررسی‌شده:
+- وجود archiveHistoryView در نسخه دسکتاپ و موبایل
+- وجود میانبر صفحه اصلی با data-quick-tab=archiveHistory
+- ثبت archiveHistory در مسیریاب show()
+- اجرای renderCaptureHistory هنگام ورود به صفحه مستقل
+- حفظ شناسه‌های captureSearch، captureFrom، captureTo و captureHistory
+- حذف پنل آرشیو از captureView و انتقال آن به صفحه مستقل
+- همسانی فایل‌های index.html دسکتاپ و mobile/index.html
+- همسانی شماره نسخه release، HTML و service worker
+
+این گزارش کنترل ساختار و کد است؛ تست واقعی روی دستگاه اندروید انجام نشده است.
