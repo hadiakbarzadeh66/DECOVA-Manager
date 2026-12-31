@@ -1,0 +1,9 @@
+DECOVA Manager 1.16.71 — گزارش آزمون
+
+PASS — بررسی نحوی اسکریپت‌های inline در نسخه دسکتاپ و موبایل.
+PASS — بررسی نبود شناسه‌های HTML تکراری در index.html دسکتاپ و موبایل.
+PASS — یکسان بودن بایت‌به‌بایت index.html دسکتاپ و موبایل.
+PASS — بررسی همسانی APP_VERSION، Service Worker و release.json روی 1.16.71.
+PASS — حذف دسترسی بدون بررسی به document.querySelector('.stats').
+PASS — بررسی صحت ساختار ZIP.
+NOT RUN — آزمون تعاملی روی گوشی واقعی انجام نشده است.
