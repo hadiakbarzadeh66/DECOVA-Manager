@@ -1,0 +1,21 @@
+DECOVA Manager 1.16.77 — گزارش کنترل انتشار
+
+- index.html: 2 inline scripts syntax OK
+- index.html: 407 IDs, no duplicates
+- mobile/index.html: 2 inline scripts syntax OK
+- mobile/index.html: 407 IDs, no duplicates
+- All packaged JavaScript files: syntax OK
+- Desktop/mobile index.html identical
+- APP_VERSION, service workers, and release.json all 1.16.77
+- NEXUS 5-icon nav, four shortcut selectors, home chart, Profit Watch and access-control hooks present
+- No Firebase/cloud synchronization dependency added
+
+مواردی که در محیط ساخت امکان آزمون واقعی آن‌ها فراهم نشد:
+- مرورگر محیط ساخت دسترسی به فایل محلی و localhost را با خطای سیاست دسترسی مسدود کرد؛ بنابراین آزمون تعاملی کامل روی مرورگر واقعی در این محیط قابل انجام نبود.
+- ثبت و تأیید اثر انگشت به سخت‌افزار/مرورگر سازگار و HTTPS نیاز دارد و در این محیط قابل آزمون نیست؛ مسیر رمز ورود و fallback در کد تعبیه شده است.
+
+ملاحظات امنیتی:
+- رمز ورود با PBKDF2-SHA256 و salt تصادفی نگهداری می‌شود؛ خود رمز ذخیره نمی‌شود.
+- احراز هویت دستگاه از WebAuthn با user verification و بررسی امضای ECDSA استفاده می‌کند.
+- قفل ورود، رابط برنامه را محافظت می‌کند اما رمزگذاری داده‌های زنده localStorage نیست. برای محافظت رمزنگاری‌شده از داده‌ها، از پشتیبان رمزگذاری‌شده موجود استفاده شود.
+- نشست پس از ورود در همان تب حفظ می‌شود و با قفل دستی یا پایان نشست مرورگر از بین می‌رود.

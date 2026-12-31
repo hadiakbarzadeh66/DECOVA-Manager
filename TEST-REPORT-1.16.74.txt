@@ -1,0 +1,12 @@
+DECOVA Manager 1.16.74 — گزارش کنترل
+
+- صحت فایل ZIP: کنترل شد.
+- همسانی HTML دسکتاپ و موبایل: کنترل شد.
+- APP_VERSION در هر دو HTML: 1.16.74.
+- release.json دسکتاپ و موبایل: 1.16.74 و JSON معتبر.
+- APP_VERSION و نام cache در هر دو service worker: 1.16.74.
+- عنصر radarTicker در هر دو HTML وجود ندارد.
+- stats-ticker و صفحه radarView حفظ شده‌اند.
+- شناسه‌های HTML تکراری نیستند.
+- بررسی نحوی اسکریپت‌های درون HTML و فایل‌های JavaScript: کنترل شد.
+- تست واقعی روی گوشی اندرویدی انجام نشده است.
