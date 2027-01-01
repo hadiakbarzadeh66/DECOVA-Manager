@@ -1,0 +1,6 @@
+DECOVA Manager 1.17.04 — Verification report
+
+Source: 1.17.03 package.
+Checks: embedded app version updated in desktop/mobile HTML; release.json updated in both roots; service-worker APP_VERSION and cache keys updated; customer and project selects explicitly enhanced after their dynamic options are populated; existing select change handlers and capture save validation preserved; desktop/mobile HTML byte-identical; searchable-select helper byte-identical; ZIP integrity verified.
+
+Runtime limitation: real Android keyboard appearance and touch behavior require device testing. The dropdown does not call focus() on its search field; focus is user-initiated by tapping the search input.

@@ -1,0 +1,8 @@
+DECOVA Manager 1.17.04
+
+- Fixed the embedded application version: 1.17.04 (previously incorrectly pinned to 1.16.96).
+- Updated release metadata and service-worker version for desktop and mobile.
+- Introduced unique service-worker cache names for 1.17.04 to prevent reuse of older cached app shells.
+- Explicitly enhance the dynamically generated capCustomer and capProject selects with the same searchable-select control used by operation-type selects.
+- Customer dropdown opens without programmatically focusing the search input; keyboard opens only when the search field is tapped.
+- Existing customer/project data and transaction handlers remain unchanged.
