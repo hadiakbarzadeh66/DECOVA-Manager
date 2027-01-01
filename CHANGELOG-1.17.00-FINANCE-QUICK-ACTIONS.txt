@@ -1,0 +1,4 @@
+DECOVA Manager 1.17.00
+- Restored separate quick actions in Finance: ثبت هزینه and ثبت دریافت.
+- Both actions open the existing capture form with expense/receive preset and call renderCaptureTarget.
+- Preserved existing finance records, data schema, and capture workflow.

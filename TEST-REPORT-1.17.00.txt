@@ -1,0 +1,8 @@
+Static verification report
+- Finance sheet includes quickCost and quickReceive.
+- Quick actions route to existing capture view and preset captureKind to expense/receive.
+- Existing renderCaptureTarget is invoked after preset.
+- Desktop/mobile HTML identical.
+- Release metadata and service worker version/cache names aligned at 1.17.00.
+- ZIP integrity and embedded JavaScript syntax checked separately.
+Not claimed: live Android touch/device test.

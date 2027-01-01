@@ -1332,16 +1332,18 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
   const groups={
    file:['backup','settings','studio','calculator','archiveHistory','capture'],
    projects:['list','form','customers','receivables','invoices'],
-   finance:['ledger','finance','general','profitWatch'],
+   finance:['quickCost','quickReceive','ledger','finance','general','profitWatch'],
    more:['inventory','production','services','assets','reports','radar','profitWatch','studio','calculator','backup','settings','archiveHistory']
   };
   const names={file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'};
   title.textContent=names[kind]||names.more;
   const keys=groups[kind]||groups.more;
   host.innerHTML=keys.map(k=>{
-   const it=items.find(x=>x[0]===k);if(!it)return '';
-   const c=iconColors[k]||iconColors.list;
-   return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}" aria-label="${it[1]}" title="${it[1]}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.list}</svg></span><span class="nexus-sheet-label">${it[1]}</span></button>`;
+   const quick={quickCost:{label:'ثبت هزینه',colors:['#ffd3a6','#f28a62','#bb4770'],path:'<path d="M12 5v14M5 12h14"/>'},quickReceive:{label:'ثبت دریافت',colors:['#b6e6ff','#589eea','#4658ba'],path:'<path d="M12 3v18M5 10l7-7 7 7"/>'}}[k];
+   const it=quick? [k,quick.label] : items.find(x=>x[0]===k);if(!it)return '';
+   const c=quick?quick.colors:(iconColors[k]||iconColors.list);
+   const path=quick?quick.path:(iconPaths[k]||iconPaths.list);
+   return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}" aria-label="${it[1]}" title="${it[1]}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg></span><span class="nexus-sheet-label">${it[1]}</span></button>`;
   }).join('');
   sheet.classList.remove('hidden');back.classList.remove('hidden');
  }
@@ -1377,7 +1379,7 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
    sheetHost.dataset.bound='1';
    sheetHost.addEventListener('click',ev=>{
     const btn=ev.target.closest('[data-nexus-open]');
-    if(btn){ev.preventDefault();openTab(btn.getAttribute('data-nexus-open'));}
+    if(btn){ev.preventDefault();const target=btn.getAttribute('data-nexus-open');if(target==='quickCost'||target==='quickReceive'){show('capture');const kind=document.getElementById('captureKind');if(kind){kind.value=target==='quickCost'?'expense':'receive';if(typeof renderCaptureTarget==='function')renderCaptureTarget();}closeSheet();}else openTab(target);}
    });
   }
   const config=document.getElementById('configureHomeShortcuts');
