@@ -1,0 +1,7 @@
+DECOVA Manager 1.16.94 — Glass Chart UI
+
+- Increased performance and profit chart height substantially for better readability.
+- Moved range/year controls to the bottom of the chart card, after chart explanations and legends.
+- Increased month selection hit area and active-month visual contrast.
+- Reworked home quick-action icons with colorful translucent glass gradients, highlights, depth, and smaller labels.
+- Kept underlying project data model, storage keys, and financial calculations unchanged from 1.16.93.
