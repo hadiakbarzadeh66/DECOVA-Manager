@@ -316,7 +316,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.81';
+const APP_VERSION='1.16.82';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -783,7 +783,7 @@ document.addEventListener('input',e=>{if(isTrackableEdit(e.target))pendingUnsave
 document.addEventListener('change',e=>{if(isTrackableEdit(e.target))pendingUnsavedChanges=true;},true);
 $('homeButton').onclick=()=>{if(pendingUnsavedChanges){const leave=confirm(`تغییراتی وارد کرده‌اید که هنوز با دکمه ثبت ذخیره نشده‌اند.\n\nبرای ماندن در صفحه و ثبت اطلاعات، «لغو» را بزنید. برای بازگشت به صفحه اصلی بدون ثبت نهایی این فرم، «تأیید» را بزنید.`);if(!leave)return;pendingUnsavedChanges=false;}show('home');};$('navToggle').onclick=()=>{let visible=$('mainNav').classList.toggle('hidden')===false;$('navToggle').setAttribute('aria-expanded',String(visible));};document.addEventListener('click',e=>{if(!e.target.closest('#mainNav,#navToggle')){$('mainNav').classList.add('hidden');$('navToggle').setAttribute('aria-expanded','false')}});
 const menuGroups=[['عمومی',['list','form']],['مشتری و فروش',['customers','receivables','invoices']],['تولید و موجودی',['inventory','production','services','assets','studio']],['مالی',['ledger','general','finance','capture']],['تحلیل و تنظیمات',['reports','radar','profitWatch','backup','settings']]];for(const [title,keys] of menuGroups){let group=document.createElement('details');group.className='nav-group';group.open=true;let h=document.createElement('summary');h.className='menu-group';h.textContent=title;group.append(h);$('mainNav').append(group);for(const k of keys){let b=$('mainNav').querySelector(`[data-tab="${k}"]`);if(b){group.append(b);b.onclick=()=>{if(k==='form')reset();if(k==='list')$('filterArchive').value='active';show(k);};}}}
-$('homeQuick').addEventListener('click',e=>{let b=e.target.closest('[data-quick-tab]');if(!b)return;show(b.dataset.quickTab);});$('homeCalculatorShortcut').addEventListener('click',()=>show('calculator'));// Project detail clicks are handled only by projects.onclick below; avoid duplicate detail() execution.
+$('homeQuick').addEventListener('click',e=>{let b=e.target.closest('[data-quick-tab]');if(!b)return;show(b.dataset.quickTab);});$('homeCalculatorShortcut')?.addEventListener('click',()=>show('calculator'));// Project detail clicks are handled only by projects.onclick below; avoid duplicate detail() execution.
 // Live project preview from the persistent header search. Partial matches are shown immediately.
 function renderGlobalProjectSearch(){
  const input=$('globalSearch'),box=$('globalSearchResults');if(!input||!box)return;
