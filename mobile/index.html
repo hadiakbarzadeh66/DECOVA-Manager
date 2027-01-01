@@ -42,6 +42,11 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 
 
 .invoice-project-choices{display:grid;gap:8px;margin:12px 0 18px;max-height:360px;overflow:auto;padding:10px;border:1px solid var(--line,#555);border-radius:14px;background:rgba(255,255,255,.025)}.invoice-project-choice{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid var(--line,#555);border-radius:11px;background:rgba(255,255,255,.035);cursor:pointer}.invoice-project-choice input{width:21px;height:21px;flex:0 0 auto;margin:2px 0 0;accent-color:#23845e}.invoice-project-choice span{display:grid;gap:4px;min-width:0}.invoice-project-choice small{opacity:.76;font-size:.84em}.invoice-project-choice:has(input:checked){border-color:#278b67;background:rgba(39,139,103,.13)}
+
+.nexus-chart-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0;color:#a9c8bd;font-size:11px}.nexus-chart-controls label{display:flex;align-items:center;gap:7px}.nexus-chart-controls select{width:auto;min-width:110px;margin:0;padding:6px 9px;font-size:11px;background:#12312d;color:#d9fff1;border:1px solid #4c8b7d;border-radius:9px}.nexus-month-chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:end;min-height:118px;padding:8px 2px 0}.nexus-month-col{display:flex;min-width:0;flex-direction:column;align-items:center;gap:6px}.nexus-month-bars,.nexus-profit-bars{height:88px;width:100%;display:flex;align-items:end;justify-content:center;gap:2px;border-bottom:1px solid #52766c}.nexus-month-bars .nexus-bar,.nexus-profit-bars .nexus-bar{display:block;width:22%;min-height:2px;border-radius:4px 4px 0 0}.nexus-month-label{border:0;background:transparent;color:#a9c8bd;padding:4px 1px;font-size:10px;white-space:nowrap}.nexus-month-label.active{color:#fff;background:#245448;border-radius:7px}.nexus-profit-title{font-size:13px;color:#d9fff1;margin:12px 0 4px}.nexus-bar.actual{background:linear-gradient(#8ce6b5,#368d66)}.nexus-bar.forecast{background:linear-gradient(#a9a2ff,#655ec3)}.nexus-selected-month{font-size:10px;color:#c4ded4;margin:8px 0}.nexus-chart-legend{gap:9px;font-size:9px}
+
+.nexus-sheet-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:10px 0 16px}.nexus-sheet-group>b{grid-column:1/-1}.nexus-sheet-group button{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;border-radius:13px;background:#102e2b;border:1px solid #397064;color:#e4fff5;padding:9px;font-size:11px}.nexus-sheet-group button:before{content:attr(data-menu-icon);font-size:23px;line-height:1}.stats,.stats-ticker,.nexus-home-head{text-align:center}.nexus-home-head{justify-content:center}.nexus-home-head>div{width:100%;text-align:center}.nexus-home-head .nexus-config-btn{position:absolute;left:12px}.nexus-chart{display:block}
+@media(max-width:390px){.nexus-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 
@@ -219,7 +224,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 <button class="nexus-shortcut" data-nexus-shortcut="receivables"><span class="nexus-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><path d="m15 16 2 2 4-5"/></svg></span><span>پیگیری مطالبات</span></button>
 <button class="nexus-shortcut" data-nexus-shortcut="reports"><span class="nexus-icon"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h17M8 16v-4m5 4V8m5 8V4"/></svg></span><span>گزارش‌ها</span></button>
 </div>
-<div class="nexus-chart-card"><div class="nexus-chart-top"><div><span class="nexus-eyebrow">LIVE OVERVIEW</span><h3>نمای کلی عملکرد</h3></div><span class="nexus-live"><i></i> بر اساس اطلاعات ثبت‌شده</span></div><div id="nexusHomeChart" class="nexus-chart" role="img" aria-label="نمودار خلاصه عملکرد پروژه‌ها"><div class="nexus-chart-empty">برای نمایش نمودار، اطلاعات پروژه‌ها را ثبت کنید.</div></div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-contract"></i> قرارداد</span><span><i class="nexus-dot nexus-dot-cost"></i> هزینه ثبت‌شده</span><span><i class="nexus-dot nexus-dot-paid"></i> دریافتی</span></div></div>
+<div class="nexus-chart-card"><div class="nexus-chart-top"><div><span class="nexus-eyebrow">LIVE OVERVIEW</span><h3>نمای کلی عملکرد</h3></div><span class="nexus-live"><i></i> بر اساس اطلاعات ثبت‌شده</span></div><input type="hidden" id="nexusChartMonth"><div id="nexusHomeChart" class="nexus-chart" role="img" aria-label="نمودار خلاصه عملکرد پروژه‌ها"><div class="nexus-chart-empty">برای نمایش نمودار، اطلاعات پروژه‌ها را ثبت کنید.</div></div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-contract"></i> قرارداد</span><span><i class="nexus-dot nexus-dot-cost"></i> هزینه ثبت‌شده</span><span><i class="nexus-dot nexus-dot-paid"></i> دریافتی</span></div></div>
 <div class="nexus-shortcut-editor hidden" id="nexusShortcutEditor"><div class="row"><b>انتخاب چهار میان‌بر صفحه خانه</b><button type="button" class="secondary" id="closeShortcutEditor">بستن</button></div><p class="mini">چهار بخش دلخواهت را انتخاب کن. انتخاب‌ها فقط روی همین دستگاه ذخیره می‌شوند.</p><div class="grid"><label>میان‌بر اول<select id="nexusPick1"></select></label><label>میان‌بر دوم<select id="nexusPick2"></select></label><label>میان‌بر سوم<select id="nexusPick3"></select></label><label>میان‌بر چهارم<select id="nexusPick4"></select></label></div><button type="button" id="saveNexusShortcuts">ذخیره میان‌برها</button></div>
 </div>
 </section>
@@ -316,7 +321,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.84';
+const APP_VERSION='1.16.85';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -962,9 +967,51 @@ show('home');
  const defaults=['list','customers','receivables','reports'];
  function readPicks(){try{const a=JSON.parse(localStorage.getItem(storeKey)||'null');return Array.isArray(a)&&a.length===4&&a.every(x=>items.some(y=>y[0]===x))&&new Set(a).size===4?a:defaults.slice()}catch{return defaults.slice()}}
  function drawPicks(){const picks=readPicks(),host=$('nexusHomeShortcuts');if(!host)return;host.innerHTML=picks.map(k=>{const [id,label]=items.find(x=>x[0]===k),glyph={list:'▤',form:'＋',customers:'♙',receivables:'◉',invoices:'▧',reports:'▥',inventory:'▦',production:'⚙',services:'✣',assets:'◇',general:'≋',ledger:'▣',archiveHistory:'▤',finance:'◈',studio:'⌘',capture:'◌',radar:'◎',profitWatch:'↗',backup:'⇧',settings:'⚙'}[id]||'◇';return `<button class="nexus-shortcut" type="button" data-nexus-shortcut="${id}"><span class="nexus-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/><path d="m16 16 2 2 3-4"/></svg></span><span>${label}</span></button>`}).join('');}
- function renderChart(){const host=$('nexusHomeChart');if(!host||!Array.isArray(data))return;const active=data.filter(p=>p&&p.status!=='لغوشده');const contract=active.reduce((a,p)=>a+Math.max(0,Number(p.contract)||0),0),paid=active.reduce((a,p)=>a+Math.max(0,Number(p.paid)||0),0),cost=active.reduce((a,p)=>a+(Array.isArray(p.expenses)?p.expenses.reduce((v,x)=>v+expenseCost(x),0):0),0);const max=Math.max(contract,paid,cost,1);const vals=[['قرارداد',contract,'contract'],['هزینه',cost,'cost'],['دریافتی',paid,'paid']];host.innerHTML=vals.map(([label,value,cls])=>`<div class="nexus-chart-col"><div class="nexus-chart-value">${fmt(value)}</div><div class="nexus-chart-bars"><span class="nexus-bar ${cls}" style="height:${Math.max(3,Math.round(value/max*100))}%"></span></div><span class="nexus-chart-label">${label}</span></div>`).join('');}
+
+ function renderChart(){
+  const host=$('nexusHomeChart');if(!host||!Array.isArray(data))return;
+  const now=new Date(),current=new Date(now.getFullYear(),now.getMonth(),1);
+  const monthKey=d=>d&&/^\d{4}-\d{2}/.test(String(d))?String(d).slice(0,7):'';
+  const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,1);
+  const faMonth=d=>new Intl.DateTimeFormat('fa-IR',{month:'long'}).format(d);
+  const faYear=d=>new Intl.DateTimeFormat('fa-IR',{year:'numeric'}).format(d);
+  const moneyShort=v=>fmt(Math.round(v));
+  const rangeEl=$('nexusChartRange');
+  let span=rangeEl?Number(rangeEl.value)||6:6;
+  let selected=$('nexusChartMonth')?.value||monthKey(current);
+  let start=shift(current,-(span-1)), months=[];
+  for(let i=0;i<span;i++){let d=shift(start,i);months.push({key:monthKey(d),label:faMonth(d),year:faYear(d)});}
+  if(!months.some(x=>x.key===selected))selected=monthKey(current);
+  const actual=Object.fromEntries(months.map(x=>[x.key,0]));
+  const forecast=Object.fromEntries(months.map(x=>[x.key,0]));
+  const performance=Object.fromEntries(months.map(x=>[x.key,{contract:0,cost:0,paid:0}]));
+  for(const p of data.filter(x=>x&&x.status!=='لغوشده')){
+   const c=Math.max(0,n(p.contract)),cost=sum(p.expenses||[],expenseCost),paid=Math.max(0,n(p.paid));
+   const signed=monthKey(p.date);
+   if(performance[signed]){performance[signed].contract+=c;}
+   for(const e of (p.expenses||[])){const k=monthKey(e.date);if(performance[k])performance[k].cost+=expenseCost(e);}
+   for(const pay of (p.payments||[])){const k=monthKey(pay.date);if(performance[k])performance[k].paid+=n(pay.amount);}
+   if(p.status==='تکمیل‌شده'&&c>0&&paid+0.001>=c){
+    const pays=(p.payments||[]).filter(x=>n(x.amount)>0&&monthKey(x.date)).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const settledMonth=monthKey(pays.length?pays[pays.length-1].date:p.closedDate);
+    if(actual[settledMonth]!==undefined)actual[settledMonth]+=c-cost;
+   }else if(['در انتظار شروع','در حال اجرا','متوقف'].includes(p.status)){
+    const estimated=Math.max(0,n(p.budget)||cost);
+    const profit=c-estimated;
+    if(forecast[signed]!==undefined)forecast[signed]+=profit;
+   }
+  }
+  const maxPerf=Math.max(1,...months.flatMap(x=>[performance[x.key].contract,performance[x.key].cost,performance[x.key].paid]));
+  const perfBars=months.map(x=>{let v=performance[x.key];return `<div class="nexus-month-col"><div class="nexus-month-bars"><i class="nexus-bar contract" style="height:${Math.max(2,v.contract/maxPerf*100)}%"></i><i class="nexus-bar cost" style="height:${Math.max(2,v.cost/maxPerf*100)}%"></i><i class="nexus-bar paid" style="height:${Math.max(2,v.paid/maxPerf*100)}%"></i></div><button type="button" class="nexus-month-label ${x.key===selected?'active':''}" data-chart-month="${x.key}">${x.label}</button></div>`}).join('');
+  const maxProfit=Math.max(1,...months.flatMap(x=>[Math.abs(actual[x.key]),Math.abs(forecast[x.key])]));
+  const profitBars=months.map(x=>`<div class="nexus-month-col"><div class="nexus-profit-bars"><i class="nexus-bar actual" style="height:${Math.max(2,Math.max(0,actual[x.key])/maxProfit*100)}%"></i><i class="nexus-bar forecast" style="height:${Math.max(2,Math.max(0,forecast[x.key])/maxProfit*100)}%"></i></div><span class="nexus-month-label">${x.label}</span></div>`).join('');
+  const v=performance[selected]||{contract:0,cost:0,paid:0};
+  host.innerHTML=`<div class="nexus-chart-controls"><label>بازه نمایش <select id="nexusChartRange"><option value="6" ${span===6?'selected':''}>۶ ماه اخیر</option><option value="12" ${span===12?'selected':''}>۱۲ ماه اخیر</option></select></label><span>${faYear(current)}</span></div><div class="nexus-month-chart">${perfBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-contract"></i> قراردادهای ثبت‌شده</span><span><i class="nexus-dot nexus-dot-cost"></i> هزینه‌های ثبت‌شده</span><span><i class="nexus-dot nexus-dot-paid"></i> دریافتی‌ها</span></div><div class="nexus-selected-month"><b>${faMonth(new Date(selected+'-01T12:00:00'))}</b> — قرارداد ${moneyShort(v.contract)} | هزینه ${moneyShort(v.cost)} | دریافتی ${moneyShort(v.paid)}</div><hr><h3 class="nexus-profit-title">روند سود ماهانه</h3><div class="nexus-month-chart profit">${profitBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-actual"></i> سود واقعیِ پروژه‌های تکمیل و تسویه‌شده</span><span><i class="nexus-dot nexus-dot-forecast"></i> سود پیش‌بینی‌شده پروژه‌های فعال</span></div><p class="mini">سود واقعی در ماه آخرین دریافت ثبت می‌شود؛ پروژه‌های تکمیل‌شده ولی تسویه‌نشده تا زمان تسویه در انتظار می‌مانند. پیش‌بینی بر پایه مبلغ قرارداد و برآورد هزینه یا هزینه ثبت‌شده است.</p>`;
+  $('nexusChartRange').onchange=()=>renderChart();
+  host.querySelectorAll('[data-chart-month]').forEach(b=>b.onclick=()=>{let r=$('nexusChartRange')?.value||'6';$('nexusChartMonth')?.remove();const hidden=document.createElement('input');hidden.type='hidden';hidden.id='nexusChartMonth';hidden.value=b.dataset.chartMonth;host.append(hidden);renderChart();});
+ }
  function fmt(v){try{return new Intl.NumberFormat('fa-IR',{notation:v>=1e9?'compact':'standard',maximumFractionDigits:1}).format(v)}catch{return String(v)}}
- function openSheet(kind){const sheet=$('nexusNavSheet'),back=$('nexusSheetBackdrop'),title=$('nexusSheetTitle'),host=$('nexusSheetContent');if(!sheet||!back)return;const groups={file:[['فایل و ابزارها',['backup','settings','studio']],['مدیریت داده',['archiveHistory','capture']]],projects:[['پروژه و مشتری',['list','form','customers','receivables','invoices']]],finance:[['مالی و حسابداری',['ledger','finance','general','profitWatch']]],more:[['تولید و کارگاه',['inventory','production','services','assets']],['تحلیل و گزارش',['reports','radar','profitWatch']],['ابزارها',['studio','backup','settings','archiveHistory']]]};const map=groups[kind]||groups.more;title.textContent=({file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'})[kind]||'بخش‌ها';host.innerHTML=map.map(([name,keys])=>`<div class="nexus-sheet-group"><b>${name}</b>${keys.map(k=>{const it=items.find(x=>x[0]===k);return it?`<button type="button" data-nexus-open="${k}">${it[1]}</button>`:''}).join('')}</div>`).join('');sheet.classList.remove('hidden');back.classList.remove('hidden');}
+ function openSheet(kind){const sheet=$('nexusNavSheet'),back=$('nexusSheetBackdrop'),title=$('nexusSheetTitle'),host=$('nexusSheetContent');if(!sheet||!back)return;const groups={file:[['فایل و ابزارها',['backup','settings','studio']],['مدیریت داده',['archiveHistory','capture']]],projects:[['پروژه و مشتری',['list','form','customers','receivables','invoices']]],finance:[['مالی و حسابداری',['ledger','finance','general','profitWatch']]],more:[['تولید و کارگاه',['inventory','production','services','assets']],['تحلیل و گزارش',['reports','radar','profitWatch']],['ابزارها',['studio','backup','settings','archiveHistory']]]};const map=groups[kind]||groups.more;title.textContent=({file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'})[kind]||'بخش‌ها';host.innerHTML=map.map(([name,keys])=>`<div class="nexus-sheet-group"><b>${name}</b>${keys.map(k=>{const it=items.find(x=>x[0]===k);return it?`<button type="button" class="nexus-sheet-tile" data-menu-icon="${({list:'▤',form:'＋',customers:'♙',receivables:'◷',invoices:'▧',backup:'⇧',settings:'⚙',studio:'⌘',archiveHistory:'▥',capture:'◌',ledger:'▣',finance:'◈',general:'≋',profitWatch:'↗',inventory:'▦',production:'⚙',services:'✣',assets:'◇',reports:'▥',radar:'◎'})[k]||'◇'}" data-nexus-open="${k}">${it[1]}</button>`:''}).join('')}</div>`).join('');sheet.classList.remove('hidden');back.classList.remove('hidden');}
  function closeSheet(){$('nexusNavSheet')?.classList.add('hidden');$('nexusSheetBackdrop')?.classList.add('hidden')}
  function openTab(k){if(k==='form'&&typeof reset==='function')reset();if(k==='list'&&$('filterArchive'))$('filterArchive').value='active';if(typeof show==='function')show(k);closeSheet();}
 
