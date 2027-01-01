@@ -50,6 +50,8 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 
 .top{position:relative;justify-content:center!important;min-height:58px}.top .brand-wrap{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 120px);justify-content:center!important;text-align:center!important;direction:rtl}.top .brand-wrap>div{text-align:center!important}.top .brand{white-space:nowrap}.top .sub{text-align:center!important}.top .header-controls{margin-right:auto;z-index:2}.top>button,.top>.menu-toggle{z-index:3}
 .nexus-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nexus-sheet-group button.nexus-sheet-tile{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:linear-gradient(145deg,#123b35,#0b2827);border:1px solid rgba(102,205,177,.32);box-shadow:0 5px 14px rgba(0,0,0,.13);color:#e8fff7;padding:10px;font-size:12px;font-weight:600}.nexus-menu-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(111,220,190,.12);border:1px solid rgba(111,220,190,.2)}.nexus-menu-icon svg{width:23px;height:23px;fill:none;stroke:#9cebd4;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.nexus-sheet-group button.nexus-sheet-tile:before{content:none}
+
+.nexus-sheet{width:min(calc(100% - 18px),560px)!important;left:9px!important;right:9px!important;margin:0 auto!important;max-height:82vh;overflow-y:auto}.nexus-sheet-content{width:100%!important;display:block!important}.nexus-sheet-group{width:100%!important;box-sizing:border-box;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-items:stretch!important}.nexus-sheet-group>b{grid-column:1/-1!important;text-align:right}.nexus-sheet-group button.nexus-sheet-tile{width:100%!important;min-width:0;min-height:108px!important;box-sizing:border-box}.nexus-sheet-group button.nexus-sheet-tile:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 6px);justify-self:center}
 </style>
 
 
@@ -324,7 +326,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.87';
+const APP_VERSION='1.16.88';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -961,7 +963,7 @@ async function checkForAppUpdate(){
  finally{updateCheckRunning=false;buttons.forEach((b,i)=>{b.disabled=false;b.textContent=labels[i];});}
 }
 
-setupV18();enhanceInputs();updateHeaderDate();read();try{renderChart();}catch(chartErr){console.error('[DECOVA chart after data load]',chartErr);}refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate','svcDelivery'].forEach(id=>{if($(id))$(id).value=today()});render();
+setupV18();enhanceInputs();updateHeaderDate();read();window.__DECOVA_CHART_DATA__=()=>data;try{renderChart();}catch(chartErr){console.error('[DECOVA chart after data load]',chartErr);}refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate','svcDelivery'].forEach(id=>{if($(id))$(id).value=today()});render();
 show('home');
 
  {
@@ -972,7 +974,7 @@ show('home');
  function drawPicks(){const picks=readPicks(),host=$('nexusHomeShortcuts');if(!host)return;host.innerHTML=picks.map(k=>{const [id,label]=items.find(x=>x[0]===k),glyph={list:'▤',form:'＋',customers:'♙',receivables:'◉',invoices:'▧',reports:'▥',inventory:'▦',production:'⚙',services:'✣',assets:'◇',general:'≋',ledger:'▣',archiveHistory:'▤',finance:'◈',studio:'⌘',capture:'◌',radar:'◎',profitWatch:'↗',backup:'⇧',settings:'⚙'}[id]||'◇';return `<button class="nexus-shortcut" type="button" data-nexus-shortcut="${id}"><span class="nexus-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/><path d="m16 16 2 2 3-4"/></svg></span><span>${label}</span></button>`}).join('');}
 
  function renderChart(){
-  const host=$('nexusHomeChart');if(!host||!Array.isArray(data))return;
+  const host=$('nexusHomeChart');const data=window.__DECOVA_CHART_DATA__?.();if(!host||!Array.isArray(data))return;const n=v=>Number(String(v??0).replace(/,/g,''))||0;const sum=(arr,fn)=>Array.isArray(arr)?arr.reduce((a,x)=>a+(fn?Number(fn(x))||0:Number(x)||0),0):0;const expenseCost=x=>Math.max(0,n(x?.amount)-n(x?.returned)*n(x?.unitCost));const fmt=v=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(v||0);
   const now=new Date(),current=new Date(now.getFullYear(),now.getMonth(),1);
   const monthKey=d=>d&&/^\d{4}-\d{2}/.test(String(d))?String(d).slice(0,7):'';
   const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,1);
