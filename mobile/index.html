@@ -316,7 +316,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.80';
+const APP_VERSION='1.16.81';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -968,34 +968,66 @@ show('home');
  function closeSheet(){$('nexusNavSheet')?.classList.add('hidden');$('nexusSheetBackdrop')?.classList.add('hidden')}
  function openTab(k){if(k==='form'&&typeof reset==='function')reset();if(k==='list'&&$('filterArchive'))$('filterArchive').value='active';if(typeof show==='function')show(k);closeSheet();}
 
+
  function bindNexusDelegation(){
-  if(window.__DECOVA_NEXUS_DELEGATION_180__)return;
-  window.__DECOVA_NEXUS_DELEGATION_180__=true;
-  document.addEventListener('click',function(e){
-   const t=e.target instanceof Element?e.target:null;if(!t)return;
-   const shortcut=t.closest('[data-nexus-shortcut]');
-   if(shortcut){e.preventDefault();openTab(shortcut.dataset.nexusShortcut);return;}
-   const nav=t.closest('[data-nexus-nav]');
-   if(nav){e.preventDefault();const k=nav.dataset.nexusNav;if(k==='home')openTab('home');else openSheet(k);return;}
-   const open=t.closest('[data-nexus-open]');
-   if(open){e.preventDefault();openTab(open.dataset.nexusOpen);return;}
-   if(t.closest('#configureHomeShortcuts')){
+  // Bind after the complete document has been parsed. Direct handlers avoid
+  // relying on an earlier document-level listener or dynamically inserted nav.
+  const nav=document.getElementById('nexusBottomNav');
+  if(nav&&!nav.dataset.bound){
+   nav.dataset.bound='1';
+   nav.querySelectorAll('[data-nexus-nav]').forEach(btn=>{
+    btn.addEventListener('click',ev=>{
+     ev.preventDefault();
+     const k=btn.getAttribute('data-nexus-nav');
+     if(k==='home')openTab('home');else openSheet(k);
+    });
+   });
+  }
+  const shortcuts=document.getElementById('nexusHomeShortcuts');
+  if(shortcuts&&!shortcuts.dataset.bound){
+   shortcuts.dataset.bound='1';
+   shortcuts.addEventListener('click',ev=>{
+    const btn=ev.target.closest('[data-nexus-shortcut]');
+    if(btn){ev.preventDefault();openTab(btn.getAttribute('data-nexus-shortcut'));}
+   });
+  }
+  const sheetHost=document.getElementById('nexusSheetContent');
+  if(sheetHost&&!sheetHost.dataset.bound){
+   sheetHost.dataset.bound='1';
+   sheetHost.addEventListener('click',ev=>{
+    const btn=ev.target.closest('[data-nexus-open]');
+    if(btn){ev.preventDefault();openTab(btn.getAttribute('data-nexus-open'));}
+   });
+  }
+  const config=document.getElementById('configureHomeShortcuts');
+  if(config&&!config.dataset.bound){
+   config.dataset.bound='1';
+   config.addEventListener('click',()=>{
     const editor=$('nexusShortcutEditor'),picks=readPicks();
     for(let i=1;i<=4;i++){const sel=$('nexusPick'+i);if(sel){sel.innerHTML=items.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');sel.value=picks[i-1];}}
-    editor?.classList.remove('hidden');return;
-   }
-   if(t.closest('#closeShortcutEditor')){$('nexusShortcutEditor')?.classList.add('hidden');return;}
-   if(t.closest('#saveNexusShortcuts')){
-    const picks=[1,2,3,4].map(i=>$('nexusPick'+i)?.value);
-    if(picks.some(x=>!x)||new Set(picks).size!==4){alert('هر چهار میان‌بر باید متفاوت باشند.');return;}
-    localStorage.setItem(storeKey,JSON.stringify(picks));drawPicks();$('nexusShortcutEditor')?.classList.add('hidden');return;
-   }
-   if(t.closest('#nexusSheetClose')||t.closest('#nexusSheetBackdrop')){closeSheet();return;}
-  },true);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();});
+    editor?.classList.remove('hidden');
+   });
+  }
+  const closeEditor=document.getElementById('closeShortcutEditor');
+  if(closeEditor&&!closeEditor.dataset.bound){closeEditor.dataset.bound='1';closeEditor.addEventListener('click',()=>$('nexusShortcutEditor')?.classList.add('hidden'));}
+  const save=document.getElementById('saveNexusShortcuts');
+  if(save&&!save.dataset.bound){save.dataset.bound='1';save.addEventListener('click',()=>{
+   const picks=[1,2,3,4].map(i=>$('nexusPick'+i)?.value);
+   if(picks.some(x=>!x)||new Set(picks).size!==4){alert('هر چهار میان‌بر باید متفاوت باشند.');return;}
+   localStorage.setItem(storeKey,JSON.stringify(picks));drawPicks();$('nexusShortcutEditor')?.classList.add('hidden');
+  });}
+  const close=document.getElementById('nexusSheetClose');
+  if(close&&!close.dataset.bound){close.dataset.bound='1';close.addEventListener('click',closeSheet);}
+  const back=document.getElementById('nexusSheetBackdrop');
+  if(back&&!back.dataset.bound){back.dataset.bound='1';back.addEventListener('click',closeSheet);}
+  if(!window.__DECOVA_NEXUS_ESCAPE_BOUND__){window.__DECOVA_NEXUS_ESCAPE_BOUND__=true;document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeSheet();});}
  }
- function init(){try{drawPicks();}catch(e){console.error('NEXUS shortcuts render:',e);}try{renderChart();}catch(e){console.error('NEXUS chart render:',e);}}
- bindNexusDelegation();
+ function init(){
+  bindNexusDelegation();
+  try{drawPicks();}catch(e){console.error('NEXUS shortcuts render:',e);}
+  try{renderChart();}catch(e){console.error('NEXUS chart render:',e);}
+ }
+
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  const oldShow=show;show=function(tab){const r=oldShow.apply(this,arguments);if(tab==='home'){drawPicks();renderChart();}return r;};
 }
