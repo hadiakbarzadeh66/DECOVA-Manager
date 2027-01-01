@@ -316,7 +316,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.83';
+const APP_VERSION='1.16.84';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -1003,9 +1003,7 @@ show('home');
   if(config&&!config.dataset.bound){
    config.dataset.bound='1';
    config.addEventListener('click',()=>{
-    const editor=$('nexusShortcutEditor'),picks=readPicks();
-    for(let i=1;i<=4;i++){const sel=$('nexusPick'+i);if(sel){sel.innerHTML=items.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');sel.value=picks[i-1];}}
-    editor?.classList.remove('hidden');
+    show('settings');
    });
   }
   const closeEditor=document.getElementById('closeShortcutEditor');
