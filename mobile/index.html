@@ -406,6 +406,49 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 @media(prefers-reduced-motion:no-preference){.nexus-icon,.nexus-menu-icon,#homeQuick .tile-icon{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important}.nexus-sheet-tile:active .nexus-menu-icon,.nexus-shortcut:active .nexus-icon,#homeQuick button:active .tile-icon{transform:scale(1.055)!important;filter:brightness(1.12)!important}}
 </style>
 
+
+<style id="decova-v198-icon-only-launcher">
+/* v1.16.98 — icon-only app launcher panels: no category cards or visible labels */
+#nexusNavSheet>.row{display:none!important}
+#nexusSheetContent.nexus-sheet-content{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(86px,auto)!important;align-items:center!important;justify-items:center!important;
+ gap:10px 7px!important;margin:0!important;padding:14px 4px 8px!important;width:100%!important;
+ box-sizing:border-box!important;
+}
+#nexusSheetContent>.nexus-sheet-tile{
+ appearance:none!important;-webkit-appearance:none!important;
+ display:grid!important;place-items:center!important;align-self:center!important;justify-self:center!important;
+ width:100%!important;min-width:0!important;height:84px!important;min-height:84px!important;
+ margin:0!important;padding:7px!important;box-sizing:border-box!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;
+ text-align:center!important;overflow:visible!important;cursor:pointer!important;
+}
+#nexusSheetContent>.nexus-sheet-tile::before,
+#nexusSheetContent>.nexus-sheet-tile::after{display:none!important;content:none!important}
+#nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon{
+ display:grid!important;place-items:center!important;align-self:center!important;justify-self:center!important;
+ width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;
+ margin:0!important;padding:0!important;flex:none!important;border-radius:50%!important;
+ box-sizing:border-box!important;
+}
+#nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon svg{
+ display:block!important;width:29px!important;height:29px!important;margin:0!important;
+ align-self:center!important;justify-self:center!important;transform:none!important;
+}
+#nexusSheetContent>.nexus-sheet-tile:active .nexus-menu-icon{transform:scale(.94)!important;filter:brightness(1.2)!important}
+#nexusSheetContent>.nexus-sheet-tile:focus-visible{outline:2px solid #9affeb!important;outline-offset:2px!important;border-radius:16px!important}
+.nexus-sheet{padding:12px 13px 14px!important}
+.nexus-sheet-handle{margin-bottom:4px!important}
+@media(max-width:390px){
+ #nexusSheetContent.nexus-sheet-content{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(82px,auto)!important;gap:8px 5px!important;padding:10px 2px 5px!important}
+ #nexusSheetContent>.nexus-sheet-tile{height:78px!important;min-height:78px!important}
+ #nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important}
+}
+@media(min-width:520px){#nexusSheetContent.nexus-sheet-content{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+</style>
+
 </head>
 <body>
 <header><div class="top"><button id="exitAppButton" type="button" aria-label="خروج از برنامه" title="خروج از برنامه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M16 16l5-4-5-4M21 12H9"/></svg><span>خروج</span></button><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div><div class="global-project-search" id="globalProjectSearch"><input id="globalSearch" type="search" autocomplete="off" placeholder="جست‌وجوی سریع پروژه یا مشتری…" aria-label="جست‌وجوی سریع مشتری یا پروژه" aria-expanded="false" aria-controls="globalSearchResults"><div id="globalSearchResults" class="global-search-results hidden" role="listbox" aria-label="نتایج مشتریان و پروژه‌ها"></div></div></header>
@@ -1262,7 +1305,25 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
  const iconPaths={"list":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>","form":"<path d=\"M12 4v16M4 12h16\"/>","customers":"<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20c0-3 2.5-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M17 15c2.5.4 4 2 4 4\"/>","receivables":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2M7 3.8 5 5.5\"/>","invoices":"<path d=\"M6 3h9l3 3v15H6z\"/><path d=\"M14 3v4h4M9 11h6M9 15h6\"/>","reports":"<path d=\"M4 20V4m0 16h17\"/><path d=\"M8 16v-4m5 4V8m5 8V5\"/>","inventory":"<path d=\"m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9\"/>","production":"<path d=\"M4 20V9l8-5 8 5v11z\"/><path d=\"M9 20v-6h6v6\"/>","services":"<path d=\"M14 6a4 4 0 0 0-5 5l-5 5 4 4 5-5a4 4 0 0 0 5-5l-3 3-3-3z\"/>","assets":"<path d=\"M4 20V8l8-5 8 5v12z\"/><path d=\"M9 20v-6h6v6\"/>","general":"<path d=\"M5 7h14M5 12h14M5 17h14\"/>","ledger":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M7 9h10M7 13h6M7 16h4\"/>","archiveHistory":"<path d=\"M4 5h16v15H4zM8 9h8M8 13h8M8 17h4\"/><path d=\"M7 2h10\"/>","finance":"<path d=\"M4 18V6m0 12h16\"/><path d=\"m7 14 4-4 3 2 5-6\"/>","studio":"<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 8h8v8H8zM2 12h2m16 0h2M12 2v2m0 16v2\"/>","capture":"<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"7\"/><path d=\"M9 11v2a3 3 0 0 0 6 0v-2M12 7v6\"/>","radar":"<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"m12 12 6-6\"/>","profitWatch":"<path d=\"M4 18V6m0 12h16\"/><path d=\"m7 15 4-4 3 2 5-7\"/>","backup":"<path d=\"M12 16V4m-4 4 4-4 4 4\"/><path d=\"M5 14v5h14v-5\"/>","settings":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19 13.5l1.2 1-1.5 2.6-1.5-.5a7 7 0 0 1-1.5.9l-.3 1.5h-3l-.3-1.5a7 7 0 0 1-1.5-.9l-1.5.5-1.5-2.6 1.2-1a7 7 0 0 1 0-1.8l-1.2-1 1.5-2.6 1.5.5a7 7 0 0 1 1.5-.9l.3-1.5h3l.3 1.5a7 7 0 0 1 1.5.9l1.5-.5 1.5 2.6-1.2 1a7 7 0 0 1 0 1.8z\"/>","calculator":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"/><path d=\"M8 7h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h8\"/>"};
  const iconColors={"list":["#9de8ff","#258acb","#3549a8"],"form":["#b4f6ce","#36bd8c","#177a70"],"customers":["#ffd3a6","#f28a62","#bb4770"],"receivables":["#b6e6ff","#589eea","#4658ba"],"invoices":["#e8c2ff","#a66ee4","#6849b4"],"reports":["#b4f3ef","#3dbbb4","#267c9c"],"inventory":["#f8df9b","#d99a3c","#9c5b27"],"production":["#ffc2b8","#ed755f","#a9435d"],"services":["#d1c6ff","#8b7be9","#5145a7"],"assets":["#c6f0b7","#77c66c","#347b63"],"general":["#ffe3a6","#e7ad4b","#9a6427"],"ledger":["#b6d6ff","#668fe0","#4654aa"],"archiveHistory":["#f4c3df","#d978a9","#8b477d"],"finance":["#a9f1c2","#4ac78d","#218c79"],"studio":["#c7d7ff","#6e9de8","#4857a9"],"capture":["#a8f0e9","#46c7bd","#277b91"],"radar":["#b8d8ff","#628fe8","#394eaa"],"profitWatch":["#c9c1ff","#8b77ec","#5149ad"],"backup":["#b4edff","#4caed0","#286b9d"],"settings":["#d5e0e7","#8ba5b6","#506a7c"],"calculator":["#b8f2ff","#46b7d8","#27618d"]};
 
- function openSheet(kind){const sheet=$('nexusNavSheet'),back=$('nexusSheetBackdrop'),title=$('nexusSheetTitle'),host=$('nexusSheetContent');if(!sheet||!back)return;const groups={file:[['فایل و ابزارها',['backup','settings','studio','calculator']],['مدیریت داده',['archiveHistory','capture']]],projects:[['پروژه و مشتری',['list','form','customers','receivables','invoices']]],finance:[['مالی و حسابداری',['ledger','finance','general','profitWatch']]],more:[['تولید و کارگاه',['inventory','production','services','assets']],['تحلیل و گزارش',['reports','radar','profitWatch']],['ابزارها',['studio','calculator','backup','settings','archiveHistory']]]};const map=groups[kind]||groups.more;title.textContent=({file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'})[kind]||'بخش‌ها';host.innerHTML=map.map(([name,keys])=>`<div class="nexus-sheet-group"><b>${name}</b>${keys.map(k=>{const it=items.find(x=>x[0]===k);return it?(()=>{const c=iconColors[k]||iconColors.list;return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.list}</svg></span><span>${it[1]}</span></button>`})():''}).join('')}</div>`).join('');sheet.classList.remove('hidden');back.classList.remove('hidden');}
+ function openSheet(kind){
+  const sheet=$('nexusNavSheet'),back=$('nexusSheetBackdrop'),title=$('nexusSheetTitle'),host=$('nexusSheetContent');
+  if(!sheet||!back||!host)return;
+  const groups={
+   file:['backup','settings','studio','calculator','archiveHistory','capture'],
+   projects:['list','form','customers','receivables','invoices'],
+   finance:['ledger','finance','general','profitWatch'],
+   more:['inventory','production','services','assets','reports','radar','profitWatch','studio','calculator','backup','settings','archiveHistory']
+  };
+  const names={file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'};
+  title.textContent=names[kind]||names.more;
+  const keys=groups[kind]||groups.more;
+  host.innerHTML=keys.map(k=>{
+   const it=items.find(x=>x[0]===k);if(!it)return '';
+   const c=iconColors[k]||iconColors.list;
+   return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}" aria-label="${it[1]}" title="${it[1]}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.list}</svg></span></button>`;
+  }).join('');
+  sheet.classList.remove('hidden');back.classList.remove('hidden');
+ }
  function closeSheet(){$('nexusNavSheet')?.classList.add('hidden');$('nexusSheetBackdrop')?.classList.add('hidden');document.querySelectorAll('#nexusBottomNav [data-nexus-nav]').forEach(b=>{if(b.dataset.nexusNav!=='home')b.classList.remove('active');});}
  function openTab(k){try{if(k==='form'&&typeof reset==='function')reset();if(k==='list'&&$('filterArchive'))$('filterArchive').value='active';if(typeof show==='function')show(k==='home'?'home':k);}catch(err){console.error('[DECOVA navigation target]',k,err);}finally{closeSheet();document.querySelectorAll('#nexusBottomNav [data-nexus-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nexusNav===k));}}
 
