@@ -346,6 +346,66 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 @media(prefers-reduced-motion:no-preference){.nexus-icon.glass-icon,.nexus-menu-icon.glass-icon{transition:transform .2s ease,filter .2s ease}.nexus-shortcut:active .glass-icon,.nexus-sheet-tile:active .glass-icon{transform:translateY(-2px) scale(1.04);filter:brightness(1.1)}}
 </style>
 
+
+<style id="decova-v197-neon-glass-orbs">
+/* v1.16.97 — glossy circular glass/neon icon system; exact geometric centering */
+:root{--decova-neon-cyan:#75fff0;--decova-neon-blue:#80caff;--decova-neon-violet:#d5a2ff}
+.nexus-icon,.nexus-menu-icon,#homeQuick .tile-icon,.nexus-shortcut .nexus-icon{
+  --orb-a:var(--g1,#a9f5e5);--orb-b:var(--g2,#25bda5);--orb-c:var(--g3,#116b70);
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:grid!important;place-items:center!important;align-content:center!important;justify-content:center!important;
+  box-sizing:border-box!important;border-radius:50%!important;
+  background:
+    radial-gradient(ellipse at 28% 15%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.42) 13%,transparent 34%),
+    radial-gradient(ellipse at 72% 88%,color-mix(in srgb,var(--orb-a) 72%,white) 0%,transparent 37%),
+    linear-gradient(145deg,var(--orb-a) 0%,var(--orb-b) 48%,var(--orb-c) 100%)!important;
+  border:1.5px solid rgba(255,255,255,.9)!important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb,var(--orb-b) 35%,transparent),
+    0 0 13px color-mix(in srgb,var(--orb-a) 55%,transparent),
+    0 0 27px color-mix(in srgb,var(--orb-b) 48%,transparent),
+    0 8px 17px rgba(0,0,0,.32),
+    inset 0 2px 3px rgba(255,255,255,.96),
+    inset 0 -5px 10px rgba(8,20,42,.34),
+    inset 3px 0 7px rgba(255,255,255,.23),
+    inset -3px 0 8px rgba(5,15,30,.18)!important;
+  backdrop-filter:blur(12px) saturate(1.65)!important;-webkit-backdrop-filter:blur(12px) saturate(1.65)!important;
+  text-align:center!important;line-height:1!important;
+}
+.nexus-icon::before,.nexus-menu-icon::before,#homeQuick .tile-icon::before{
+  content:"";position:absolute!important;z-index:1!important;pointer-events:none!important;
+  left:10%!important;top:5%!important;width:80%!important;height:39%!important;
+  border-radius:50% 50% 45% 45%!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.28) 45%,rgba(255,255,255,0))!important;
+  filter:blur(1px)!important;transform:rotate(-17deg)!important;
+}
+.nexus-icon::after,.nexus-menu-icon::after,#homeQuick .tile-icon::after{
+  content:"";position:absolute!important;z-index:1!important;pointer-events:none!important;
+  width:72%!important;height:24%!important;left:14%!important;bottom:7%!important;
+  border-radius:50%!important;background:rgba(255,255,255,.24)!important;filter:blur(5px)!important;
+}
+.nexus-icon svg,.nexus-menu-icon svg,#homeQuick .tile-icon svg{
+  position:relative!important;z-index:2!important;display:block!important;
+  width:58%!important;height:58%!important;max-width:36px!important;max-height:36px!important;
+  margin:0!important;padding:0!important;align-self:center!important;justify-self:center!important;
+  transform:none!important;translate:none!important;inset:auto!important;
+  fill:none!important;stroke:rgba(255,255,255,.98)!important;stroke-width:1.85!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.48)) drop-shadow(0 0 5px rgba(255,255,255,.48))!important;
+}
+.nexus-icon{width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:50%!important}
+.nexus-menu-icon{width:64px!important;height:64px!important;flex:0 0 64px!important;border-radius:50%!important}
+#homeQuick .tile-icon{width:62px!important;height:62px!important;flex:0 0 62px!important;border-radius:50%!important;font-size:30px!important;display:grid!important;place-items:center!important}
+.nexus-icon:not([style*="--g1"]),#homeQuick .tile-icon:not([style*="--g1"]){--orb-a:#b3f4ed;--orb-b:#38c9b2;--orb-c:#126c78}
+.nexus-sheet-group button.nexus-sheet-tile{align-items:center!important;justify-content:center!important;text-align:center!important;gap:9px!important}
+.nexus-sheet-group button.nexus-sheet-tile .nexus-menu-icon{align-self:center!important;margin:0 auto!important}
+.nexus-sheet-group button.nexus-sheet-tile>span:last-child{display:block!important;width:100%!important;text-align:center!important;line-height:1.45!important}
+.nexus-shortcut{align-items:center!important;text-align:center!important}
+.nexus-shortcut>.nexus-icon{margin-inline:auto!important}
+@media(max-width:420px){.nexus-menu-icon{width:59px!important;height:59px!important;flex-basis:59px!important}.nexus-icon{width:54px!important;height:54px!important;flex-basis:54px!important}#homeQuick .tile-icon{width:58px!important;height:58px!important;flex-basis:58px!important}}
+@media(prefers-reduced-motion:no-preference){.nexus-icon,.nexus-menu-icon,#homeQuick .tile-icon{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important}.nexus-sheet-tile:active .nexus-menu-icon,.nexus-shortcut:active .nexus-icon,#homeQuick button:active .tile-icon{transform:scale(1.055)!important;filter:brightness(1.12)!important}}
+</style>
+
 </head>
 <body>
 <header><div class="top"><button id="exitAppButton" type="button" aria-label="خروج از برنامه" title="خروج از برنامه"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M16 16l5-4-5-4M21 12H9"/></svg><span>خروج</span></button><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div><div class="global-project-search" id="globalProjectSearch"><input id="globalSearch" type="search" autocomplete="off" placeholder="جست‌وجوی سریع پروژه یا مشتری…" aria-label="جست‌وجوی سریع مشتری یا پروژه" aria-expanded="false" aria-controls="globalSearchResults"><div id="globalSearchResults" class="global-search-results hidden" role="listbox" aria-label="نتایج مشتریان و پروژه‌ها"></div></div></header>
