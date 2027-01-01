@@ -49,22 +49,6 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 @media(max-width:390px){.nexus-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .top{position:relative;justify-content:center!important;min-height:58px}.top .brand-wrap{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 120px);justify-content:center!important;text-align:center!important;direction:rtl}.top .brand-wrap>div{text-align:center!important}.top .brand{white-space:nowrap}.top .sub{text-align:center!important}.top .header-controls{margin-right:auto;z-index:2}.top>button,.top>.menu-toggle{z-index:3}
-.nexus-sheet-group{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.nexus-sheet-group button.nexus-sheet-tile{min-height:94px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:linear-gradient(145deg,#123b35,#0b2827);border:1px solid rgba(102,205,177,.32);box-shadow:0 5px 14px rgba(0,0,0,.13);color:#e8fff7;padding:10px;font-size:12px;font-weight:600}.nexus-menu-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(111,220,190,.12);border:1px solid rgba(111,220,190,.2)}.nexus-menu-icon svg{width:23px;height:23px;fill:none;stroke:#9cebd4;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}.nexus-sheet-group button.nexus-sheet-tile:before{content:none}
-
-.nexus-sheet{width:min(calc(100% - 18px),560px)!important;left:9px!important;right:9px!important;margin:0 auto!important;max-height:82vh;overflow-y:auto}.nexus-sheet-content{width:100%!important;display:block!important}.nexus-sheet-group{width:100%!important;box-sizing:border-box;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;justify-items:stretch!important}.nexus-sheet-group>b{grid-column:1/-1!important;text-align:right}.nexus-sheet-group button.nexus-sheet-tile{width:100%!important;min-width:0;min-height:108px!important;box-sizing:border-box}.nexus-sheet-group button.nexus-sheet-tile:last-child:nth-child(odd){grid-column:1/-1;max-width:calc(50% - 6px);justify-self:center}
-
-.nexus-sheet{position:fixed!important;bottom:calc(86px + env(safe-area-inset-bottom,0px))!important;top:auto!important;z-index:1200!important;max-height:calc(82vh - 86px)!important;overflow-y:auto!important}.nexus-sheet-backdrop{position:fixed!important;inset:0 0 calc(78px + env(safe-area-inset-bottom,0px)) 0!important;z-index:1190!important;background:rgba(3,18,16,.28)!important;backdrop-filter:blur(3px)}#nexusBottomNav{position:fixed!important;bottom:env(safe-area-inset-bottom,0px)!important;left:8px!important;right:8px!important;z-index:1300!important;display:flex!important;visibility:visible!important;opacity:1!important}#nexusSheetClose{display:none!important}
-
-#nexusBottomNav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;justify-items:stretch!important;gap:0!important;padding:5px 8px!important;box-sizing:border-box!important;height:76px!important;min-height:76px!important}#nexusBottomNav>.nexus-nav-item,#nexusBottomNav>.nexus-nav-home{width:100%!important;min-width:0!important;margin:0!important;justify-self:stretch!important;align-self:center!important;display:flex!important;position:relative!important}#nexusBottomNav>.nexus-nav-home{transform:translateY(-9px)!important}#nexusBottomNav>.nexus-nav-item{transform:none!important}#nexusBottomNav button{touch-action:manipulation!important;pointer-events:auto!important}#nexusBottomNav .nexus-nav-home{z-index:2!important}
-
-#nexusBottomNav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:center!important;justify-items:stretch!important;gap:0!important;padding:6px 10px!important;box-sizing:border-box!important;height:78px!important;min-height:78px!important}
-#nexusBottomNav>.nexus-nav-item,#nexusBottomNav>.nexus-nav-home{width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;justify-self:stretch!important;align-self:center!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;transform:none!important}
-#nexusBottomNav>.nexus-nav-home{transform:translateY(-8px)!important;z-index:2!important}
-#nexusBottomNav button{touch-action:manipulation!important;pointer-events:auto!important}
-.nexus-sheet-content{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important}
-.nexus-sheet-group{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;box-sizing:border-box!important}
-.nexus-sheet-group>b{grid-column:1/-1!important;text-align:right!important}
-.nexus-sheet-group button.nexus-sheet-tile{width:100%!important;min-width:0!important;min-height:96px!important;box-sizing:border-box!important}
 </style>
 
 
@@ -206,6 +190,69 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 #decovaAuthGate.hidden{display:none!important}.decova-auth-card{width:min(100%,410px);padding:25px 21px;border-radius:25px;border:1px solid #70e6d45c;background:linear-gradient(145deg,rgba(14,44,43,.98),rgba(8,24,31,.98));box-shadow:0 25px 80px #0008,inset 0 1px #ffffff20;text-align:right}.decova-auth-brand{font-size:12px;letter-spacing:3px;color:#76e9d3;font-weight:900}.decova-auth-card h1{font-size:22px;margin:9px 0 5px;color:#f0fff9}.decova-auth-card p{font-size:12px;line-height:1.9;color:#a9c9bf}.decova-auth-card label{display:block;margin:13px 0 6px;font-size:12px;color:#c9e8de}.decova-auth-card input{width:100%;box-sizing:border-box;background:#071a20;color:#fff;border:1px solid #5de5d166;border-radius:12px;padding:13px;font-size:16px}.decova-auth-actions{display:grid;gap:9px;margin-top:16px}.decova-auth-actions button{width:100%;border:1px solid #6fe5d27a;border-radius:12px;padding:12px;background:linear-gradient(130deg,#35c9ae,#17675f);color:#041d1b;font-weight:800}.decova-auth-actions button.secondary{background:#ffffff0b;color:#dffdf4}.decova-auth-error{min-height:20px;color:#ffb4a8!important}.decova-auth-foot{font-size:10px!important;color:#8aa99e!important;border-top:1px solid #ffffff1b;margin-top:16px;padding-top:12px}
 </style>
 
+
+<style id="decova-nexus-layout-11693">
+/* One authoritative NEXUS layout: five equal, permanently reachable actions. */
+#nexusBottomNav{
+ position:fixed!important;left:8px!important;right:8px!important;
+ bottom:env(safe-area-inset-bottom,0px)!important;z-index:10070!important;
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ align-items:center!important;justify-items:stretch!important;gap:0!important;
+ width:auto!important;height:76px!important;min-height:76px!important;
+ padding:6px 8px!important;box-sizing:border-box!important;
+ visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+}
+#nexusBottomNav>.nexus-nav-item,#nexusBottomNav>.nexus-nav-home{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;justify-self:stretch!important;align-self:stretch!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;
+ min-height:0!important;margin:0!important;padding:4px 0!important;position:relative!important;
+ transform:none!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+#nexusBottomNav>.nexus-nav-home{z-index:1!important}
+#nexusBottomNav .nexus-nav-svg,#nexusBottomNav .nexus-home-orbit{flex:0 0 auto}
+#nexusBottomNav .nexus-nav-item small,#nexusBottomNav .nexus-nav-home small{line-height:1.25;white-space:nowrap}
+#nexusBottomNav [data-nexus-nav].active{color:#eafff7!important;background:rgba(111,220,190,.12)!important}
+#nexusBottomNav .nexus-home-orbit{display:grid;place-items:center}
+.nexus-sheet-backdrop{
+ position:fixed!important;inset:0 0 calc(76px + env(safe-area-inset-bottom,0px)) 0!important;
+ z-index:10060!important;background:rgba(3,18,16,.34)!important;
+ backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.nexus-sheet{
+ position:fixed!important;left:9px!important;right:9px!important;margin:0 auto!important;
+ bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;top:auto!important;
+ width:min(560px,calc(100vw - 18px))!important;max-height:calc(82dvh - 84px)!important;
+ overflow-y:auto!important;overscroll-behavior:contain;z-index:10061!important;
+}
+.nexus-sheet-content{
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ width:100%!important;margin-top:13px!important;
+}
+.nexus-sheet-group{
+ width:100%!important;box-sizing:border-box!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;margin:0!important;padding:11px!important;
+}
+.nexus-sheet-group>b{grid-column:1/-1!important;text-align:right!important;margin:0 0 2px!important}
+.nexus-sheet-group button.nexus-sheet-tile{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:8px!important;width:100%!important;min-width:0!important;
+ min-height:96px!important;margin:0!important;padding:10px 7px!important;box-sizing:border-box!important;
+ text-align:center!important;white-space:normal!important;line-height:1.55!important;
+ border-radius:15px!important;font-size:12px!important;font-weight:650!important;
+}
+.nexus-sheet-group button.nexus-sheet-tile:before{content:none!important}
+.nexus-menu-icon{width:38px!important;height:38px!important;flex:0 0 38px!important}
+.nexus-menu-icon svg{width:23px!important;height:23px!important}
+#nexusSheetClose{display:none!important}
+@media(max-width:360px){
+ #nexusBottomNav{left:5px!important;right:5px!important;padding-left:4px!important;padding-right:4px!important}
+ #nexusBottomNav .nexus-nav-item small,#nexusBottomNav .nexus-nav-home small{font-size:8px!important}
+ .nexus-sheet-group button.nexus-sheet-tile{min-height:88px!important;font-size:11px!important}
+}
+@media print{#nexusBottomNav,.nexus-sheet,.nexus-sheet-backdrop{display:none!important}}
+</style>
 </head>
 <body>
 <header><div class="top"><button id="navToggle" aria-expanded="false" aria-controls="mainNav" type="button" aria-label="باز کردن منوی File">☰ File</button><div class="brand-wrap"><div><div class="brand">DECOVA <span style="color:#e1c18b">|</span> دکووا</div><div class="sub">تولیدی اکبرزاده</div><div id="headerDate" class="header-date"></div></div></div><div class="header-controls"><div class="header-actions"><button id="homeButton" type="button" title="بازگشت به صفحه اصلی">⌂ خانه</button></div></div></div><div class="global-project-search" id="globalProjectSearch"><input id="globalSearch" type="search" autocomplete="off" placeholder="جست‌وجوی سریع پروژه یا مشتری…" aria-label="جست‌وجوی سریع مشتری یا پروژه" aria-expanded="false" aria-controls="globalSearchResults"><div id="globalSearchResults" class="global-search-results hidden" role="listbox" aria-label="نتایج مشتریان و پروژه‌ها"></div></div></header>
@@ -339,7 +386,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.92';
+const APP_VERSION='1.16.93';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -997,17 +1044,17 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
   const sum=(arr,fn)=>Array.isArray(arr)?arr.reduce((a,x)=>a+(fn?Number(fn(x))||0:Number(x)||0),0):0;
   const fmt=v=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(v||0);
   const now=new Date(),current=new Date(now.getFullYear(),now.getMonth(),1);
-  const monthKey=d=>{const m=String(d??'').match(/^(\d{4})-(\d{2})/);return m?`${m[1]}-${m[2]}`:'';};
+  const monthKey=d=>{if(d instanceof Date&&!Number.isNaN(d.getTime()))return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;const m=String(d??'').match(/^(\d{4})-(\d{2})/);return m?`${m[1]}-${m[2]}`:'';};const currentMonthKey=()=>monthKey(current);
   const shift=(d,k)=>new Date(d.getFullYear(),d.getMonth()+k,1);
   const faMonth=d=>new Intl.DateTimeFormat('fa-IR',{month:'long'}).format(d);
   const faYear=d=>new Intl.DateTimeFormat('fa-IR',{year:'numeric'}).format(d);
   const moneyShort=v=>fmt(Math.round(v));
   const rangeEl=$('nexusChartRange');
   const span=rangeEl?Number(rangeEl.value)||6:6;
-  let selected=window.__DECOVA_CHART_SELECTED_MONTH__||$('nexusChartMonth')?.value||monthKey(current);
+  let selected=window.__DECOVA_CHART_SELECTED_MONTH__||$('nexusChartMonth')?.value||currentMonthKey();
   const start=shift(current,-(span-1)),months=[];
   for(let i=0;i<span;i++){const d=shift(start,i);months.push({key:monthKey(d),label:faMonth(d),year:faYear(d)});}
-  if(!months.some(x=>x.key===selected))selected=monthKey(current);
+  if(!months.some(x=>x.key===selected))selected=currentMonthKey();
   window.__DECOVA_CHART_SELECTED_MONTH__=selected;
   const actual=Object.fromEntries(months.map(x=>[x.key,0]));
   const forecast=Object.fromEntries(months.map(x=>[x.key,0]));
@@ -1044,7 +1091,7 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
   const maxProfit=Math.max(1,...months.flatMap(x=>[Math.abs(actual[x.key]),Math.abs(forecast[x.key])]));
   const profitBars=months.map(x=>`<div class="nexus-month-col"><div class="nexus-profit-bars"><i class="nexus-bar actual" style="height:${Math.max(2,Math.max(0,actual[x.key])/maxProfit*100)}%"></i><i class="nexus-bar forecast" style="height:${Math.max(2,Math.max(0,forecast[x.key])/maxProfit*100)}%"></i></div><span class="nexus-month-label">${x.label}</span></div>`).join('');
   const v=performance[selected]||{contract:0,cost:0,paid:0};
-  host.innerHTML=`<div class="nexus-chart-controls"><label>بازه نمایش <select id="nexusChartRange"><option value="6" ${span===6?'selected':''}>۶ ماه اخیر</option><option value="12" ${span===12?'selected':''}>۱۲ ماه اخیر</option></select></label><span>${faYear(current)}</span></div><div class="nexus-month-chart">${perfBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-contract"></i> قراردادهای ثبت‌شده</span><span><i class="nexus-dot nexus-dot-cost"></i> هزینه‌های ثبت‌شده</span><span><i class="nexus-dot nexus-dot-paid"></i> دریافتی‌ها</span></div><div class="nexus-selected-month"><b>${faMonth(new Date(selected+'-01T12:00:00'))}</b> — قرارداد ${moneyShort(v.contract)} | هزینه ${moneyShort(v.cost)} | دریافتی ${moneyShort(v.paid)}</div><hr><h3 class="nexus-profit-title">روند سود ماهانه</h3><div class="nexus-month-chart profit">${profitBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-actual"></i> سود واقعیِ پروژه‌های تکمیل و تسویه‌شده</span><span><i class="nexus-dot nexus-dot-forecast"></i> سود پیش‌بینی‌شده پروژه‌های فعال</span></div><p class="mini">سود واقعی بر اساس محاسبه مالی اصلی پروژه و در ماه آخرین دریافت ثبت می‌شود. پروژه تکمیل‌شده اما تسویه‌نشده تا زمان تسویه وارد سود واقعی نمی‌شود. پیش‌بینی نیز دقیقاً از منطق سود پیش‌بینی‌شده در پرونده پروژه استفاده می‌کند.</p>`;
+  host.innerHTML=`<div class="nexus-chart-controls"><label>بازه نمایش <select id="nexusChartRange"><option value="6" ${span===6?'selected':''}>۶ ماه اخیر</option><option value="12" ${span===12?'selected':''}>۱۲ ماه اخیر</option></select></label><span>${faYear(current)}</span></div><div class="nexus-month-chart">${perfBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-contract"></i> قراردادهای ثبت‌شده</span><span><i class="nexus-dot nexus-dot-cost"></i> هزینه‌های ثبت‌شده</span><span><i class="nexus-dot nexus-dot-paid"></i> دریافتی‌ها</span></div><div class="nexus-selected-month"><b>${months.find(x=>x.key===selected)?.label||faMonth(current)}</b> — قرارداد ${moneyShort(v.contract)} | هزینه ${moneyShort(v.cost)} | دریافتی ${moneyShort(v.paid)}</div><hr><h3 class="nexus-profit-title">روند سود ماهانه</h3><div class="nexus-month-chart profit">${profitBars}</div><div class="nexus-chart-legend"><span><i class="nexus-dot nexus-dot-actual"></i> سود واقعیِ پروژه‌های تکمیل و تسویه‌شده</span><span><i class="nexus-dot nexus-dot-forecast"></i> سود پیش‌بینی‌شده پروژه‌های فعال</span></div><p class="mini">سود واقعی بر اساس محاسبه مالی اصلی پروژه و در ماه آخرین دریافت ثبت می‌شود. پروژه تکمیل‌شده اما تسویه‌نشده تا زمان تسویه وارد سود واقعی نمی‌شود. پیش‌بینی نیز دقیقاً از منطق سود پیش‌بینی‌شده در پرونده پروژه استفاده می‌کند.</p>`;
   $('nexusChartRange').onchange=()=>renderChart();
   host.querySelectorAll('[data-chart-month]').forEach(b=>b.onclick=()=>{window.__DECOVA_CHART_SELECTED_MONTH__=b.dataset.chartMonth;renderChart();});
  }
@@ -1054,8 +1101,8 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
  try{renderChart();}catch(chartErr){console.error('[DECOVA chart initialized]',chartErr);}
  const iconPaths={list:'<path d="M5 5h14v14H5z"/><path d="M8 9h8M8 12h8M8 15h5"/>',form:'<path d="M12 5v14M5 12h14"/>',customers:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.5-5 6-5s6 2 6 5M17 11a3 3 0 1 0 0-6M17 15c2.5.4 4 2 4 4"/>',receivables:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',invoices:'<path d="M6 3h9l3 3v15H6z"/><path d="M14 3v4h4M9 11h6M9 15h6"/>',backup:'<path d="M12 16V4m-4 4 4-4 4 4"/><path d="M5 14v5h14v-5"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 13.5l1.2 1-1.5 2.6-1.5-.5a7 7 0 0 1-1.5.9l-.3 1.5h-3l-.3-1.5a7 7 0 0 1-1.5-.9l-1.5.5-1.5-2.6 1.2-1a7 7 0 0 1 0-1.8l-1.2-1 1.5-2.6 1.5.5a7 7 0 0 1 1.5-.9l.3-1.5h3l.3 1.5a7 7 0 0 1 1.5.9l1.5-.5 1.5 2.6-1.2 1a7 7 0 0 1 0 1.8z"/>',studio:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8v8H8zM2 12h2m16 0h2M12 2v2m0 16v2"/>',archiveHistory:'<path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h4"/><path d="M7 2h10"/>',capture:'<rect x="5" y="3" width="14" height="18" rx="7"/><path d="M9 11v2a3 3 0 0 0 6 0v-2M12 7v6"/>',ledger:'<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h4"/>',finance:'<path d="M4 18V6m0 12h16"/><path d="m7 14 4-4 3 2 5-6"/>',general:'<path d="M5 7h14M5 12h14M5 17h14"/>',profitWatch:'<path d="M4 18V6m0 12h16"/><path d="m7 15 4-4 3 2 5-7"/>',inventory:'<path d="m12 3 9 5-9 5-9-5zM3 8v9l9 5 9-5V8M12 13v9"/>',production:'<path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/>',services:'<path d="M14 6a4 4 0 0 0-5 5l-5 5 4 4 5-5a4 4 0 0 0 5-5l-3 3-3-3z"/>',assets:'<path d="M4 20V8l8-5 8 5v12z"/><path d="M9 20v-6h6v6"/>',reports:'<path d="M4 20V4m0 16h17"/><path d="M8 16v-4m5 4V8m5 8V5"/>',radar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6-6"/>'};
  function openSheet(kind){const sheet=$('nexusNavSheet'),back=$('nexusSheetBackdrop'),title=$('nexusSheetTitle'),host=$('nexusSheetContent');if(!sheet||!back)return;const groups={file:[['فایل و ابزارها',['backup','settings','studio']],['مدیریت داده',['archiveHistory','capture']]],projects:[['پروژه و مشتری',['list','form','customers','receivables','invoices']]],finance:[['مالی و حسابداری',['ledger','finance','general','profitWatch']]],more:[['تولید و کارگاه',['inventory','production','services','assets']],['تحلیل و گزارش',['reports','radar','profitWatch']],['ابزارها',['studio','backup','settings','archiveHistory']]]};const map=groups[kind]||groups.more;title.textContent=({file:'فایل و ابزارها',projects:'پروژه‌ها و مشتریان',finance:'مالی و حساب‌ها',more:'سایر بخش‌ها'})[kind]||'بخش‌ها';host.innerHTML=map.map(([name,keys])=>`<div class="nexus-sheet-group"><b>${name}</b>${keys.map(k=>{const it=items.find(x=>x[0]===k);return it?`<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}"><span class="nexus-menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||'<circle cx="12" cy="12" r="8"/>'}</svg></span><span>${it[1]}</span></button>`:''}).join('')}</div>`).join('');sheet.classList.remove('hidden');back.classList.remove('hidden');}
- function closeSheet(){$('nexusNavSheet')?.classList.add('hidden');$('nexusSheetBackdrop')?.classList.add('hidden')}
- function openTab(k){if(k==='form'&&typeof reset==='function')reset();if(k==='list'&&$('filterArchive'))$('filterArchive').value='active';if(typeof show==='function')show(k==='home'?'home':k);document.querySelectorAll('#nexusBottomNav [data-nexus-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nexusNav===k));closeSheet();}
+ function closeSheet(){$('nexusNavSheet')?.classList.add('hidden');$('nexusSheetBackdrop')?.classList.add('hidden');document.querySelectorAll('#nexusBottomNav [data-nexus-nav]').forEach(b=>{if(b.dataset.nexusNav!=='home')b.classList.remove('active');});}
+ function openTab(k){try{if(k==='form'&&typeof reset==='function')reset();if(k==='list'&&$('filterArchive'))$('filterArchive').value='active';if(typeof show==='function')show(k==='home'?'home':k);}catch(err){console.error('[DECOVA navigation target]',k,err);}finally{closeSheet();document.querySelectorAll('#nexusBottomNav [data-nexus-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nexusNav===k));}}
 
 
  function bindNexusDelegation(){
@@ -1064,12 +1111,13 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
   const nav=document.getElementById('nexusBottomNav');
   if(nav&&!nav.dataset.bound){
    nav.dataset.bound='1';
-   nav.querySelectorAll('[data-nexus-nav]').forEach(btn=>{
-    btn.addEventListener('click',ev=>{
-     ev.preventDefault();
-     const k=btn.getAttribute('data-nexus-nav');
-     if(k==='home')openTab('home');else openSheet(k);
-    });
+   nav.addEventListener('click',ev=>{
+    const btn=ev.target.closest('[data-nexus-nav]');
+    if(!btn||!nav.contains(btn))return;
+    ev.preventDefault();
+    const k=btn.getAttribute('data-nexus-nav');
+    if(k==='home')openTab('home');
+    else {openSheet(k);nav.querySelectorAll('[data-nexus-nav]').forEach(item=>item.classList.toggle('active',item===btn));}
    });
   }
   const shortcuts=document.getElementById('nexusHomeShortcuts');
@@ -1116,7 +1164,7 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
  }
 
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- const oldShow=show;show=function(tab){const r=oldShow.apply(this,arguments);if(tab==='home'){drawPicks();renderChart();}return r;};
+ const oldShow=show;show=function(tab){const r=oldShow.apply(this,arguments);if(tab==='home'){try{drawPicks();}catch(err){console.error('[DECOVA home shortcuts]',err);}try{renderChart();}catch(err){console.error('[DECOVA home chart]',err);}}return r;};
 }
 
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{let p=document.createElement('p');p.className='notice';p.textContent='اجرای آفلاین فعال نشد؛ اتصال و HTTPS را بررسی کنید.';document.querySelector('main').prepend(p);});

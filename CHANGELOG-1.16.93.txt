@@ -1,0 +1,11 @@
+DECOVA Manager v1.16.93 — CHART & NAV ROOT-CAUSE REBUILD
+
+- Fixed monthKey to accept both Date objects and ISO date strings. This was the root cause of empty month buckets in the chart.
+- Replaced invalid selected-month date construction with the label from the generated month list.
+- Isolated chart rendering errors from navigation cleanup; closing the sheet and active-state update always run.
+- Made the home dashboard refresh resilient to optional widget rendering errors.
+- Replaced per-button navigation handlers with one delegated listener.
+- Consolidated the accumulated NEXUS navigation/panel CSS into one authoritative layout.
+- Removed the incorrect odd-child selector that could expand a tile when a group had an even number of tiles.
+- Aligned desktop/mobile HTML, release manifests, and service-worker versions/cache names.
+- No project data schema, localStorage key, or stored user record was modified.
