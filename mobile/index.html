@@ -407,8 +407,8 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 </style>
 
 
-<style id="decova-v198-icon-only-launcher">
-/* v1.16.98 — icon-only app launcher panels: no category cards or visible labels */
+<style id="decova-v199-icon-label-launcher">
+/* v1.16.99 — icon launcher panels: keep clear app names below glass icons, without category cards */
 #nexusNavSheet>.row{display:none!important}
 #nexusSheetContent.nexus-sheet-content{
  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
@@ -447,6 +447,27 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
  #nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important}
 }
 @media(min-width:520px){#nexusSheetContent.nexus-sheet-content{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+
+<style id="decova-v199-icon-label-launcher">
+/* Launcher-style icons with concise, readable names; no surrounding cards or category boxes. */
+#nexusSheetContent>.nexus-sheet-tile{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ gap:7px!important;height:auto!important;min-height:94px!important;padding:5px 2px 7px!important;
+ color:#eafff8!important;font-size:11px!important;line-height:1.35!important;font-weight:600!important;
+ text-align:center!important;white-space:normal!important;overflow:visible!important;
+}
+#nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon{flex:0 0 62px!important;width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;}
+#nexusSheetContent>.nexus-sheet-tile .nexus-sheet-label{
+ display:block!important;width:100%!important;min-height:1.35em!important;color:rgba(239,255,250,.94)!important;
+ font-size:11px!important;line-height:1.35!important;font-weight:600!important;text-align:center!important;
+ overflow-wrap:anywhere!important;text-shadow:0 1px 5px rgba(0,0,0,.45)!important;
+}
+@media(max-width:390px){
+ #nexusSheetContent>.nexus-sheet-tile{min-height:90px!important;gap:6px!important;font-size:10px!important}
+ #nexusSheetContent>.nexus-sheet-tile .nexus-menu-icon{flex-basis:58px!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important}
+ #nexusSheetContent>.nexus-sheet-tile .nexus-sheet-label{font-size:10px!important}
+}
+</style>
 </style>
 
 </head>
@@ -1320,7 +1341,7 @@ try{window.__DECOVA_RENDER_CHART__?.();}catch(chartErr){console.error('[DECOVA c
   host.innerHTML=keys.map(k=>{
    const it=items.find(x=>x[0]===k);if(!it)return '';
    const c=iconColors[k]||iconColors.list;
-   return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}" aria-label="${it[1]}" title="${it[1]}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.list}</svg></span></button>`;
+   return `<button type="button" class="nexus-sheet-tile" data-nexus-open="${k}" aria-label="${it[1]}" title="${it[1]}"><span class="nexus-menu-icon glass-icon" style="--g1:${c[0]};--g2:${c[1]};--g3:${c[2]}"><svg viewBox="0 0 24 24" aria-hidden="true">${iconPaths[k]||iconPaths.list}</svg></span><span class="nexus-sheet-label">${it[1]}</span></button>`;
   }).join('');
   sheet.classList.remove('hidden');back.classList.remove('hidden');
  }

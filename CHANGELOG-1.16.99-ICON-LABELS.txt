@@ -1,0 +1,4 @@
+DECOVA Manager 1.16.99
+- Restored visible Persian names under launcher icons in Files, Projects, Finance and More panels.
+- Kept the icon-only launcher layout: no category headings or tile cards.
+- Preserved glass icon rendering, click targets, calculator and existing data model.

@@ -1,0 +1,15 @@
+DECOVA Manager 1.16.99 — Verification report
+
+Changes:
+- Restored visible Persian names directly beneath each launcher icon.
+- Preserved icon-only launcher structure: no category heading cards or tile borders.
+- Kept icon click targets and aria-label/title names.
+
+Checks passed:
+- Embedded JavaScript syntax: desktop and mobile HTML.
+- Desktop/mobile HTML byte-identical.
+- Root and mobile release.json both report 1.16.99.
+- Both service workers use 1.16.99 and unique 1.16.99 cache names.
+- ZIP integrity check.
+
+Not claimed: live-device visual/touch testing.
