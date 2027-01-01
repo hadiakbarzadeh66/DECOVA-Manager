@@ -125,6 +125,8 @@ header{position:sticky;top:0;z-index:30;padding:10px 14px;border-radius:0 0 15px
 
 <style id="decova-searchable-select-11639">
 .ss-wrap{position:relative;width:100%;min-width:0;display:block}.ss-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip:rect(0 0 0 0)!important;left:0!important;bottom:0!important}.ss-trigger{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;direction:rtl;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.ss-trigger:after{content:'⌄';font-size:18px;color:var(--muted)}.ss-trigger:disabled{opacity:.55;cursor:not-allowed}.ss-trigger.is-placeholder{color:var(--muted)}.ss-pop{display:none;position:absolute;z-index:10050;top:calc(100% + 5px);right:0;left:0;padding:9px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 12px 32px #0003}.ss-wrap.is-open .ss-pop{display:block}.ss-search{width:100%;box-sizing:border-box;min-height:42px;margin:0 0 7px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font:inherit;direction:rtl}.ss-options{max-height:min(42vh,300px);overflow:auto;overscroll-behavior:contain;display:grid;gap:3px}.ss-option{width:100%;min-height:39px;padding:8px 10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:inherit;text-align:right;direction:rtl;cursor:pointer}.ss-option[aria-selected="true"]{background:var(--soft);font-weight:800}.ss-option:active,.ss-option:hover{background:var(--soft)}.ss-option:disabled{opacity:.45}.ss-empty{padding:12px;text-align:center;color:var(--muted);font-size:13px}
+/* Keep the persistent bottom navigation out of the way while a mobile text keyboard is active. */
+@media (max-width: 900px){body.decova-keyboard-open #nexusBottomNav,body.decova-keyboard-open .nexus-sheet,body.decova-keyboard-open .nexus-sheet-backdrop{display:none!important}}
 </style>
 <style id="global-project-search-11640">
 /* DECOVA 1.16.41: project search in the persistent green header */
@@ -1421,6 +1423,13 @@ if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator
 })();
 </script>
 <script src="./searchable-select.js"></script>
+<script id="decova-mobile-keyboard-nav-11703">
+(()=>{
+ const update=()=>{const active=document.activeElement;const typing=!!(active&&active.matches&&active.matches('input:not([type=hidden]):not([type=button]):not([type=submit]),textarea,[contenteditable="true"]'));document.body.classList.toggle('decova-keyboard-open',typing&&!!document.querySelector('#captureView:not(.hidden)'));};
+ document.addEventListener('focusin',update,true);document.addEventListener('focusout',()=>setTimeout(update,80),true);
+ if(window.visualViewport){const resize=()=>{const vv=window.visualViewport;const likelyKeyboard=window.innerHeight-vv.height>140;document.body.classList.toggle('decova-keyboard-open',likelyKeyboard&&!!document.querySelector('#captureView:not(.hidden)'));};window.visualViewport.addEventListener('resize',resize);window.visualViewport.addEventListener('scroll',resize);}
+})();
+</script>
 <nav class="nexus-bottom-nav" id="nexusBottomNav" aria-label="ناوبری اصلی">
  <button type="button" class="nexus-nav-item" data-nexus-nav="file" aria-label="فایل و ابزارها"><span class="nexus-nav-svg"><svg viewBox="0 0 24 24"><path d="M3.5 7.5h7l2 2h8v9.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M3.5 7.5V5.3A1.8 1.8 0 0 1 5.3 3.5h4.5l2 2h5.9"/></svg></span><small>فایل</small></button>
  <button type="button" class="nexus-nav-item" data-nexus-nav="projects" aria-label="پروژه‌ها و مشتریان"><span class="nexus-nav-svg"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span><small>پروژه‌ها</small></button>

@@ -1,0 +1,15 @@
+DECOVA Manager 1.17.03 — Mobile Select UX
+
+- Opening a searchable dropdown no longer auto-focuses its search input. The options list opens first; the mobile keyboard appears only after the user taps the search field.
+- This keeps native select-style categories (including expense type/category) from raising the keyboard when the dropdown is opened.
+- The persistent bottom navigation and NEXUS sheet/backdrop are hidden while the mobile keyboard is active in the capture workflow, preventing overlap and clutter.
+- Existing select values, change/input events, capture form behavior, and financial data structures are preserved.
+
+Validation performed:
+- Node syntax checks passed for searchable-select.js and both service workers.
+- All inline scripts in desktop and mobile index.html passed node --check.
+- Desktop/mobile index.html and searchable-select.js are byte-identical.
+- Root/mobile release.json and service worker version markers are aligned at 1.17.03.
+- ZIP integrity checked after packaging.
+
+Not yet verified on a physical phone; final keyboard appearance can vary by Android browser and installed PWA environment.

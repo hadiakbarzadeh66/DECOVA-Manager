@@ -1,0 +1,19 @@
+DECOVA Manager 1.17.03 — Test Report
+
+PASS: desktop index.html inline JavaScript syntax (3 blocks)
+PASS: mobile index.html inline JavaScript syntax (3 blocks)
+PASS: searchable-select.js syntax
+PASS: mobile/searchable-select.js syntax
+PASS: root and mobile service worker syntax
+PASS: desktop/mobile index.html byte parity
+PASS: desktop/mobile searchable-select.js byte parity
+PASS: release.json version parity (1.17.03)
+PASS: service worker version markers (1.17.03)
+PASS: ZIP archive integrity (verified after creation)
+
+Behavioral changes:
+1. Dropdown trigger opens options without focusing the search input.
+2. Search keyboard is requested only when the user taps the search field.
+3. Bottom navigation and NEXUS overlay are hidden while keyboard is active in capture workflow.
+
+Limitation: no physical-device test was performed in this build environment.

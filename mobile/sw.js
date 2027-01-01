@@ -1,4 +1,4 @@
-const APP_VERSION='1.17.02';
+const APP_VERSION='1.17.03';
 const CACHE='decova-v1-17-02-negative-profit-visibility';
 const FILES=["./index.html","./searchable-select.js","./excel-migration.mjs","./photo-116.js","./planner-116.js","./studio-116.js","./studio-116.css","./cut-export.js","./photo-check.html","./mdf-calculator.js","./mdf-calculator.css","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-192-v190.png","./icon-512-v190.png","./release.json"];
 // Dedicated mobile installation: isolated cache and /mobile/ scope, while localStorage remains shared on the same origin.
