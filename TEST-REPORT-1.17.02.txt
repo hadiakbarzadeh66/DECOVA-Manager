@@ -1,0 +1,5 @@
+1) JavaScript syntax: pending external runtime check.
+2) Desktop/mobile HTML identical: checked by build script.
+3) Release and service worker versions: 1.17.02.
+4) Profit values render explicitly for each month; signed negative values are retained in display.
+5) Real-device interaction not tested.
