@@ -1,0 +1,7 @@
+DECOVA Manager 1.17.01 — Monthly Profit Selector
+
+- The profit chart now defaults to the previous completed month.
+- The selectable 6/12-month ranges end at the previous month; the unfinished current month is excluded.
+- Selecting a month updates the selected-month summary with both actual profit and forecast profit for that month.
+- Changing the range preserves the selected month when it remains in range; otherwise it returns to the previous completed month.
+- Existing finance calculations, project data schema, and quick finance actions are unchanged.

@@ -1,0 +1,10 @@
+Static verification report — DECOVA Manager 1.17.01
+- Desktop and mobile index.html are byte-identical.
+- Chart range ends at the previous completed month.
+- Default selected month is the previous completed month.
+- Month selection summary displays actual and forecast profit for the selected month.
+- Range change preserves selected month when possible and falls back to previous completed month when out of range.
+- Root/mobile release metadata and Service Worker versions/cache names aligned at 1.17.01.
+- Existing project finance formulas and storage schema unchanged.
+- JavaScript syntax and ZIP integrity checked.
+Not claimed: live Android touch/device test.

@@ -1,5 +1,5 @@
-const APP_VERSION='1.17.00';
-const CACHE='decova-v1-16-99-finance-quick-actions';
+const APP_VERSION='1.17.01';
+const CACHE='decova-v1-17-01-monthly-profit-selector';
 const FILES=['./index.html','./searchable-select.js','./excel-migration.mjs','./photo-116.js','./planner-116.js','./studio-116.js','./studio-116.css','./cut-export.js','./photo-check.html','./mdf-calculator.js','./mdf-calculator.css','./manifest.webmanifest','./release.json','./icon-192.png','./icon-512.png','./icon-192-v190.png','./icon-512-v190.png'];
 // Cache the complete release before activating. Do not mix HTML from a future release with old modules.
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
