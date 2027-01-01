@@ -1,0 +1,24 @@
+DECOVA Manager 1.16.95 — verification report
+
+Source baseline: DECOVA-Manager-v1.16.94-GLASS-CHART-UI.zip
+
+Changes implemented:
+1) Replaced generic repeated menu glyphs with dedicated SVG paths for all 20 menu actions.
+2) Applied per-action color palettes and a shared glass/reflective icon treatment to the File, Projects, Finance, More panels and home shortcuts.
+3) Added explicit numeric vertical axes to the monthly performance and monthly profit charts, with labels expressed in Toman units (thousand/million/billion where applicable).
+4) Added numeric monthly profit values and selected-month actual/forecast profit summary.
+5) Made month labels in both chart sections selectable.
+6) Added a top-left Exit button with confirmation. It requests window.close(); if the browser/PWA host blocks programmatic closing, it displays a clear fallback instruction. It does not clear storage or app data.
+
+Checks performed:
+- Desktop and mobile index.html are byte-identical.
+- Inline JavaScript syntax checked with Node.js: PASS for desktop and mobile.
+- Release metadata versions: 1.16.95 (root and mobile).
+- Service worker APP_VERSION and cache keys: 1.16.95 (root and mobile).
+- No remaining 1.16.94 references in the versioned HTML/release/service-worker files.
+- Archive integrity checked with unzip -t.
+
+Not claimed:
+- No real-device Android/PWA visual test was performed in this environment.
+- No real user data was loaded or modified.
+- Browser support for window.close() varies; the exit button has an explicit fallback message when closing is blocked.

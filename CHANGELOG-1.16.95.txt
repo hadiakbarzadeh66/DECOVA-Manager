@@ -1,0 +1,5 @@
+DECOVA Manager 1.16.95
+- Unified large glass-gradient icons across File, Projects, Finance, More, and home shortcuts.
+- Added numeric vertical axes and Toman scale labels to performance and profit charts.
+- Added monthly profit values and selected-month financial summary.
+- Added top-left Exit control with confirmation; no app data is cleared.
