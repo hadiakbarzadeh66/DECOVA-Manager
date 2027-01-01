@@ -324,7 +324,7 @@ html:not(.decova-auth-ready) body>:not(#decovaAuthGate){visibility:hidden!import
 
 <script>
 (()=>{
-const APP_VERSION='1.16.86';
+const APP_VERSION='1.16.87';
 const KEY='decova_projects_v1';let data=[];let current=null;let detailReturnView='list';let inventory=[],assets=[],ledger=[],production=[],liabilities={amount:0,note:'',openingCash:0};
 window.addEventListener('error',e=>{window.__DECOVA_LAST_UI_ERROR__=e.error||new Error(e.message||'خطای نامشخص');console.error('[DECOVA UI ERROR]',window.__DECOVA_LAST_UI_ERROR__);});
 const $=id=>document.getElementById(id);
@@ -961,7 +961,7 @@ async function checkForAppUpdate(){
  finally{updateCheckRunning=false;buttons.forEach((b,i)=>{b.disabled=false;b.textContent=labels[i];});}
 }
 
-setupV18();enhanceInputs();updateHeaderDate();read();refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate','svcDelivery'].forEach(id=>{if($(id))$(id).value=today()});render();
+setupV18();enhanceInputs();updateHeaderDate();read();try{renderChart();}catch(chartErr){console.error('[DECOVA chart after data load]',chartErr);}refreshBackupStatus();reset();resetInvoice();['prodDate','assetDate','ledgerDate','svcDelivery'].forEach(id=>{if($(id))$(id).value=today()});render();
 show('home');
 
  {
